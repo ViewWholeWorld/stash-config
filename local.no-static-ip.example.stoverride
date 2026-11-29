@@ -1,0 +1,44 @@
+# 示例仅含占位地址；填入真实订阅后仅在本地保存。
+name: 本地配置（仅订阅与 Tailscale）
+desc: 提供个人订阅与分流规则；Tailscale 在每台设备内单独登录。
+dns:
+  follow-rule: true
+  fallback:
+    - https://1.1.1.1/dns-query
+    - https://8.8.8.8/dns-query
+  fallback-filter:
+    geoip: true
+    geoip-code: CN
+    ipcidr:
+      - 240.0.0.0/4
+    domain:
+      - '+.google.com'
+      - '+.googleapis.com'
+      - '+.gstatic.com'
+      - '+.youtube.com'
+proxy-providers: #!replace
+  ProviderA:
+    url: https://example.invalid/replace-with-your-subscription-url
+    benchmark-url: http://www.gstatic.com/generate_204
+    benchmark-timeout: 5
+    interval: 86400
+  ProviderB:
+    url: https://example.invalid/replace-with-your-subscription-url
+    interval: 86400
+    benchmark-url: http://www.gstatic.com/generate_204
+    benchmark-timeout: 5
+proxies: #!replace
+  - name: beans
+    type: tailscale
+    dialer-proxy: Manual
+    auto-route-disabled: false
+    direct-peer-udp: true
+rules:
+  - DOMAIN-SUFFIX,tailscale.com,Manual
+  - DOMAIN-SUFFIX,tailscale.net,Manual
+  - DOMAIN-SUFFIX,opencode.ai,AI
+  - DOMAIN-SUFFIX,ippure.com,AI
+  - DOMAIN-SUFFIX,tesla.cn,DIRECT
+  - DOMAIN-SUFFIX,douyinpic.com,DIRECT
+  - DOMAIN-SUFFIX,uhdnow.online,DIRECT
+  - DOMAIN-SUFFIX,uhdnow.com,DIRECT

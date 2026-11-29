@@ -12,7 +12,13 @@
 
 真实的 `本地私密设置.stoverride` 单独保存，不在此仓库中。
 
-## 导入
+## 不使用静态 IP
+
+1. 下载[无静态 IP 覆写示例](https://raw.githubusercontent.com/ViewWholeWorld/stash-config/main/local.no-static-ip.example.stoverride)，在本地填入自己的订阅地址，删除不用的占位订阅。
+2. 在 Stash 中停用旧覆写，只启用填好的新版覆写，再导入[无静态 IP 主配置](https://raw.githubusercontent.com/ViewWholeWorld/stash-config/main/Stash-no-static-ip.yaml)。
+3. AI、社交等原先首选静态 IP 的策略组现首选 `Manual`，其默认选项为 `自动兜底`。Tailscale 与 DNS 设置保留不变。
+
+## 导入原版（含静态 IP）
 
 1. 在 Stash 中先导入并启用单独提供的 `本地私密设置.stoverride`。它提供你自己的订阅集、`静态IP` 与 Tailscale 节点，以及个人内网和自定义直连规则。订阅集可以任意命名，也可以同时配置多个。
 2. 从以下地址导入新的主配置（仓库须公开，才能匿名下载）：
