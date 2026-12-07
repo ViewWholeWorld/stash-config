@@ -18,11 +18,13 @@ dns:
       - '+.youtube.com'
 proxy-providers: #!replace
   ProviderA:
+    type: http
     url: https://example.invalid/replace-with-your-subscription-url
     benchmark-url: http://www.gstatic.com/generate_204
     benchmark-timeout: 5
     interval: 86400
   ProviderB:
+    type: http
     url: https://example.invalid/replace-with-your-subscription-url
     interval: 86400
     benchmark-url: http://www.gstatic.com/generate_204

@@ -45,7 +45,7 @@ proxy-groups:
   - Japan
   - Taiwan
   - United States
-# 私密覆写注入“静态IP｜链路｜...”节点；每个节点固定一个入口，测速包含完整链路。
+# 私密覆写分别注入普通链路、倍率×10 和倍率×3 链路节点；测速包含完整链路。
 - name: 静态IP
   type: url-test
   interval: 600
@@ -53,12 +53,28 @@ proxy-groups:
   lazy: true
   include-all: true
   filter: '(?i)^静态IP｜链路｜'
+- name: 静态IP｜倍率×10
+  type: url-test
+  interval: 600
+  tolerance: 100
+  lazy: true
+  include-all: true
+  filter: '(?i)^静态IP｜倍率×10｜链路｜'
+- name: 静态IP｜倍率×3
+  type: url-test
+  interval: 600
+  tolerance: 100
+  lazy: true
+  include-all: true
+  filter: '(?i)^静态IP｜倍率×3｜链路｜'
 - name: Manual
   icon: https://github.com/shindgewongxj/WHATSINStash/raw/main/icon/%24tash.png
   type: select
   proxies:
   - 自动兜底
   - 静态IP
+  - 静态IP｜倍率×10
+  - 静态IP｜倍率×3
   - 倍率×10
   - 倍率×3
   - HongKong
@@ -71,20 +87,22 @@ proxy-groups:
 - name: 倍率×10
   type: select
   include-all: true
-  filter: '(?i)(?:×|x)\s*10|10\s*倍'
+  filter: '(?i)^(?!.*静态IP｜).*(?:(?:×|x)\s*10|10\s*倍)'
 - name: 倍率×3
   type: select
   include-all: true
-  filter: '(?i)(?:×|x)\s*3|3\s*倍'
+  filter: '(?i)^(?!.*静态IP｜).*(?:(?:×|x)\s*3|3\s*倍)'
 - name: 其他地区
   type: select
   include-all: true
-  filter: '(?i)^(?!.*静态IP｜链路｜)(?!.*(?:×|x)\s*(?:3|10)|.*(?:3|10)\s*倍).*(?:🇲🇴|澳门|澳門|Macau|🇰🇷|韩国|南韩|Korea|🇩🇪|德国|Germany|🇬🇧|英国|英國|UK|United Kingdom|🇳🇱|荷兰|荷蘭|Netherlands|🇹🇷|土耳其|Turkey|🇧🇷|巴西|Brazil|🇦🇺|澳大利亚|澳洲|Australia)'
+  filter: '(?i)^(?!.*静态IP｜)(?!.*(?:×|x)\s*(?:3|10)|.*(?:3|10)\s*倍).*(?:🇲🇴|澳门|澳門|Macau|🇰🇷|韩国|南韩|Korea|🇩🇪|德国|Germany|🇬🇧|英国|英國|UK|United Kingdom|🇳🇱|荷兰|荷蘭|Netherlands|🇹🇷|土耳其|Turkey|🇧🇷|巴西|Brazil|🇦🇺|澳大利亚|澳洲|Australia)'
 - name: Global
   icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Global.png
   type: select
   proxies:
   - 静态IP
+  - 静态IP｜倍率×10
+  - 静态IP｜倍率×3
   - Manual
   - 倍率×10
   - 倍率×3
@@ -101,6 +119,10 @@ proxy-groups:
   - Global
   - Manual
   - 静态IP
+  - 静态IP｜倍率×10
+  - 静态IP｜倍率×3
+  - 倍率×10
+  - 倍率×3
   - HongKong
   - United States
   - Singapore
@@ -113,7 +135,11 @@ proxy-groups:
   type: select
   proxies:
   - 静态IP
+  - 静态IP｜倍率×10
+  - 静态IP｜倍率×3
   - Manual
+  - 倍率×10
+  - 倍率×3
   - HongKong
   - United States
   - Singapore
@@ -125,7 +151,11 @@ proxy-groups:
   type: select
   proxies:
   - 静态IP
+  - 静态IP｜倍率×10
+  - 静态IP｜倍率×3
   - Manual
+  - 倍率×10
+  - 倍率×3
   - HongKong
   - United States
   - Singapore
@@ -138,7 +168,11 @@ proxy-groups:
   type: select
   proxies:
   - 静态IP
+  - 静态IP｜倍率×10
+  - 静态IP｜倍率×3
   - Manual
+  - 倍率×10
+  - 倍率×3
   - HongKong
   - United States
   - Singapore
@@ -150,7 +184,11 @@ proxy-groups:
   type: select
   proxies:
   - 静态IP
+  - 静态IP｜倍率×10
+  - 静态IP｜倍率×3
   - Manual
+  - 倍率×10
+  - 倍率×3
   - HongKong
   - United States
   - Singapore
@@ -162,7 +200,11 @@ proxy-groups:
   type: select
   proxies:
   - 静态IP
+  - 静态IP｜倍率×10
+  - 静态IP｜倍率×3
   - Manual
+  - 倍率×10
+  - 倍率×3
   - HongKong
   - United States
   - Singapore
@@ -174,7 +216,11 @@ proxy-groups:
   type: select
   proxies:
   - 静态IP
+  - 静态IP｜倍率×10
+  - 静态IP｜倍率×3
   - Manual
+  - 倍率×10
+  - 倍率×3
   - HongKong
   - United States
   - Singapore
@@ -186,7 +232,11 @@ proxy-groups:
   type: select
   proxies:
   - 静态IP
+  - 静态IP｜倍率×10
+  - 静态IP｜倍率×3
   - Manual
+  - 倍率×10
+  - 倍率×3
   - HongKong
   - United States
   - Singapore
@@ -199,7 +249,11 @@ proxy-groups:
   type: select
   proxies:
   - 静态IP
+  - 静态IP｜倍率×10
+  - 静态IP｜倍率×3
   - Manual
+  - 倍率×10
+  - 倍率×3
   - HongKong
   - United States
   - Singapore
@@ -212,7 +266,11 @@ proxy-groups:
   type: select
   proxies:
   - 静态IP
+  - 静态IP｜倍率×10
+  - 静态IP｜倍率×3
   - Manual
+  - 倍率×10
+  - 倍率×3
   - HongKong
   - United States
   - Singapore
@@ -224,7 +282,11 @@ proxy-groups:
   type: select
   proxies:
   - 静态IP
+  - 静态IP｜倍率×10
+  - 静态IP｜倍率×3
   - Manual
+  - 倍率×10
+  - 倍率×3
   - HongKong
   - United States
   - Singapore
@@ -238,7 +300,7 @@ proxy-groups:
   interval: 600
   tolerance: 100
   lazy: true
-  filter: '(?i)^(?!.*静态IP｜链路｜)(?!.*(?:×|x)\s*(?:3|10)|.*(?:3|10)\s*倍).*(?:🇭🇰|香港|(\b(HK|Hong)\b))'
+  filter: '(?i)^(?!.*静态IP｜)(?!.*(?:×|x)\s*(?:3|10)|.*(?:3|10)\s*倍).*(?:🇭🇰|香港|(\b(HK|Hong)\b))'
   include-all: true
 - name: United States
   icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/United_States.png
@@ -246,7 +308,7 @@ proxy-groups:
   interval: 600
   tolerance: 100
   lazy: true
-  filter: '(?i)^(?!.*静态IP｜链路｜)(?!.*(?:×|x)\s*(?:3|10)|.*(?:3|10)\s*倍).*(?:🇺🇸|美国|洛杉矶|圣何塞|(\b(US|United States)\b))'
+  filter: '(?i)^(?!.*静态IP｜)(?!.*(?:×|x)\s*(?:3|10)|.*(?:3|10)\s*倍).*(?:🇺🇸|美国|洛杉矶|圣何塞|(\b(US|United States)\b))'
   include-all: true
 - name: Singapore
   icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Singapore.png
@@ -254,7 +316,7 @@ proxy-groups:
   interval: 600
   tolerance: 100
   lazy: true
-  filter: '(?i)^(?!.*静态IP｜链路｜)(?!.*(?:×|x)\s*(?:3|10)|.*(?:3|10)\s*倍).*(?:🇸🇬|新加坡|狮|(\b(SG|Singapore)\b))'
+  filter: '(?i)^(?!.*静态IP｜)(?!.*(?:×|x)\s*(?:3|10)|.*(?:3|10)\s*倍).*(?:🇸🇬|新加坡|狮|(\b(SG|Singapore)\b))'
   include-all: true
 - name: Japan
   icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Japan.png
@@ -262,7 +324,7 @@ proxy-groups:
   interval: 600
   tolerance: 100
   lazy: true
-  filter: '(?i)^(?!.*静态IP｜链路｜)(?!.*(?:×|x)\s*(?:3|10)|.*(?:3|10)\s*倍).*(?:🇯🇵|日本|东京|(\b(JP|Japan)\b))'
+  filter: '(?i)^(?!.*静态IP｜)(?!.*(?:×|x)\s*(?:3|10)|.*(?:3|10)\s*倍).*(?:🇯🇵|日本|东京|(\b(JP|Japan)\b))'
   include-all: true
 - name: Taiwan
   icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/China.png
@@ -270,7 +332,7 @@ proxy-groups:
   interval: 600
   tolerance: 100
   lazy: true
-  filter: '(?i)^(?!.*静态IP｜链路｜)(?!.*(?:×|x)\s*(?:3|10)|.*(?:3|10)\s*倍).*(?:🇨🇳|🇹🇼|台湾|(\b(TW|Tai|Taiwan)\b))'
+  filter: '(?i)^(?!.*静态IP｜)(?!.*(?:×|x)\s*(?:3|10)|.*(?:3|10)\s*倍).*(?:🇨🇳|🇹🇼|台湾|(\b(TW|Tai|Taiwan)\b))'
   include-all: true
 - name: tailscale
   type: select
@@ -393,6 +455,8 @@ rule-providers:
     interval: 21600
     url: https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/gfw.txt
 rules:
+- DOMAIN-SUFFIX,usemagpie.ai,Manual
+- DOMAIN,codex.zhuanyedaili.com,Manual
 # 使用 IP 地址访问境外 DoH，避免解析 DNS 服务器域名形成依赖循环。
 - IP-CIDR,1.1.1.1/32,自动兜底,no-resolve
 - IP-CIDR,8.8.8.8/32,自动兜底,no-resolve

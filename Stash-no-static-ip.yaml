@@ -90,6 +90,8 @@ proxy-groups:
   proxies:
   - Global
   - Manual
+  - 倍率×10
+  - 倍率×3
   - HongKong
   - United States
   - Singapore
@@ -102,6 +104,8 @@ proxy-groups:
   type: select
   proxies:
   - Manual
+  - 倍率×10
+  - 倍率×3
   - HongKong
   - United States
   - Singapore
@@ -113,6 +117,8 @@ proxy-groups:
   type: select
   proxies:
   - Manual
+  - 倍率×10
+  - 倍率×3
   - HongKong
   - United States
   - Singapore
@@ -125,6 +131,8 @@ proxy-groups:
   type: select
   proxies:
   - Manual
+  - 倍率×10
+  - 倍率×3
   - HongKong
   - United States
   - Singapore
@@ -136,6 +144,8 @@ proxy-groups:
   type: select
   proxies:
   - Manual
+  - 倍率×10
+  - 倍率×3
   - HongKong
   - United States
   - Singapore
@@ -147,6 +157,8 @@ proxy-groups:
   type: select
   proxies:
   - Manual
+  - 倍率×10
+  - 倍率×3
   - HongKong
   - United States
   - Singapore
@@ -158,6 +170,8 @@ proxy-groups:
   type: select
   proxies:
   - Manual
+  - 倍率×10
+  - 倍率×3
   - HongKong
   - United States
   - Singapore
@@ -169,6 +183,8 @@ proxy-groups:
   type: select
   proxies:
   - Manual
+  - 倍率×10
+  - 倍率×3
   - HongKong
   - United States
   - Singapore
@@ -181,6 +197,8 @@ proxy-groups:
   type: select
   proxies:
   - Manual
+  - 倍率×10
+  - 倍率×3
   - HongKong
   - United States
   - Singapore
@@ -193,6 +211,8 @@ proxy-groups:
   type: select
   proxies:
   - Manual
+  - 倍率×10
+  - 倍率×3
   - HongKong
   - United States
   - Singapore
@@ -204,6 +224,8 @@ proxy-groups:
   type: select
   proxies:
   - Manual
+  - 倍率×10
+  - 倍率×3
   - HongKong
   - United States
   - Singapore
@@ -372,6 +394,8 @@ rule-providers:
     interval: 21600
     url: https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/gfw.txt
 rules:
+- DOMAIN-SUFFIX,usemagpie.ai,Manual
+- DOMAIN,codex.zhuanyedaili.com,Manual
 # 使用 IP 地址访问境外 DoH，避免解析 DNS 服务器域名形成依赖循环。
 - IP-CIDR,1.1.1.1/32,自动兜底,no-resolve
 - IP-CIDR,8.8.8.8/32,自动兜底,no-resolve

@@ -1,6 +1,6 @@
 # 此文件包含私人信息，只导入 Stash 本地，禁止提交到 GitHub。
 name: 本地配置
-desc: 包含真实订阅、静态 SOCKS5 凭据和静态 IP 完整链路测速副本，仅在本地启用；Tailscale 在每台设备内单独登录。禁止上传公开仓库。
+desc: 包含真实订阅、静态 SOCKS5 凭据和普通及倍率静态 IP 完整链路测速副本，仅在本地启用；Tailscale 在每台设备内单独登录。禁止上传公开仓库。
 dns:
   follow-rule: true
   fallback:
@@ -18,11 +18,13 @@ dns:
       - '+.youtube.com'
 proxy-providers: #!replace
   ProviderA:
+    type: http
     url: https://example.invalid/replace-with-your-subscription-url
     benchmark-url: http://www.gstatic.com/generate_204
     benchmark-timeout: 5
     interval: 86400
   ProviderB:
+    type: http
     url: https://example.invalid/replace-with-your-subscription-url
     interval: 86400
     benchmark-url: http://www.gstatic.com/generate_204
@@ -63,6 +65,76 @@ proxies: #!replace
     username: REPLACE_WITH_USERNAME
     password: REPLACE_WITH_PASSWORD
     dialer-proxy: United States
+  - name: 静态IP｜倍率×10｜链路｜香港
+    type: socks5
+    server: proxy.example.invalid
+    port: 7078
+    username: REPLACE_WITH_USERNAME
+    password: REPLACE_WITH_PASSWORD
+    dialer-proxy: 倍率×10
+  - name: 静态IP｜倍率×10｜链路｜新加坡
+    type: socks5
+    server: proxy.example.invalid
+    port: 7078
+    username: REPLACE_WITH_USERNAME
+    password: REPLACE_WITH_PASSWORD
+    dialer-proxy: 倍率×10
+  - name: 静态IP｜倍率×10｜链路｜日本
+    type: socks5
+    server: proxy.example.invalid
+    port: 7078
+    username: REPLACE_WITH_USERNAME
+    password: REPLACE_WITH_PASSWORD
+    dialer-proxy: 倍率×10
+  - name: 静态IP｜倍率×10｜链路｜台湾
+    type: socks5
+    server: proxy.example.invalid
+    port: 7078
+    username: REPLACE_WITH_USERNAME
+    password: REPLACE_WITH_PASSWORD
+    dialer-proxy: 倍率×10
+  - name: 静态IP｜倍率×10｜链路｜美国
+    type: socks5
+    server: proxy.example.invalid
+    port: 7078
+    username: REPLACE_WITH_USERNAME
+    password: REPLACE_WITH_PASSWORD
+    dialer-proxy: 倍率×10
+  - name: 静态IP｜倍率×3｜链路｜香港
+    type: socks5
+    server: proxy.example.invalid
+    port: 7078
+    username: REPLACE_WITH_USERNAME
+    password: REPLACE_WITH_PASSWORD
+    dialer-proxy: 倍率×3
+  - name: 静态IP｜倍率×3｜链路｜新加坡
+    type: socks5
+    server: proxy.example.invalid
+    port: 7078
+    username: REPLACE_WITH_USERNAME
+    password: REPLACE_WITH_PASSWORD
+    dialer-proxy: 倍率×3
+  - name: 静态IP｜倍率×3｜链路｜日本
+    type: socks5
+    server: proxy.example.invalid
+    port: 7078
+    username: REPLACE_WITH_USERNAME
+    password: REPLACE_WITH_PASSWORD
+    dialer-proxy: 倍率×3
+  - name: 静态IP｜倍率×3｜链路｜台湾
+    type: socks5
+    server: proxy.example.invalid
+    port: 7078
+    username: REPLACE_WITH_USERNAME
+    password: REPLACE_WITH_PASSWORD
+    dialer-proxy: 倍率×3
+  - name: 静态IP｜倍率×3｜链路｜美国
+    type: socks5
+    server: proxy.example.invalid
+    port: 7078
+    username: REPLACE_WITH_USERNAME
+    password: REPLACE_WITH_PASSWORD
+    dialer-proxy: 倍率×3
   - name: beans
     type: tailscale
     dialer-proxy: Manual
