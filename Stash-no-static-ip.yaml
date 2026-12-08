@@ -51,7 +51,6 @@ proxy-groups:
   proxies:
   - 自动兜底
   - 倍率×10
-  - 倍率×3
   - HongKong
   - United States
   - Singapore
@@ -63,10 +62,6 @@ proxy-groups:
   type: select
   include-all: true
   filter: '(?i)(?:×|x)\s*10|10\s*倍'
-- name: 倍率×3
-  type: select
-  include-all: true
-  filter: '(?i)(?:×|x)\s*3|3\s*倍'
 - name: 其他地区
   type: select
   include-all: true
@@ -77,7 +72,6 @@ proxy-groups:
   proxies:
   - Manual
   - 倍率×10
-  - 倍率×3
   - HongKong
   - United States
   - Singapore
@@ -91,7 +85,6 @@ proxy-groups:
   - Global
   - Manual
   - 倍率×10
-  - 倍率×3
   - HongKong
   - United States
   - Singapore
@@ -105,7 +98,6 @@ proxy-groups:
   proxies:
   - Manual
   - 倍率×10
-  - 倍率×3
   - HongKong
   - United States
   - Singapore
@@ -118,7 +110,6 @@ proxy-groups:
   proxies:
   - Manual
   - 倍率×10
-  - 倍率×3
   - HongKong
   - United States
   - Singapore
@@ -132,7 +123,6 @@ proxy-groups:
   proxies:
   - Manual
   - 倍率×10
-  - 倍率×3
   - HongKong
   - United States
   - Singapore
@@ -145,7 +135,6 @@ proxy-groups:
   proxies:
   - Manual
   - 倍率×10
-  - 倍率×3
   - HongKong
   - United States
   - Singapore
@@ -158,7 +147,6 @@ proxy-groups:
   proxies:
   - Manual
   - 倍率×10
-  - 倍率×3
   - HongKong
   - United States
   - Singapore
@@ -171,7 +159,6 @@ proxy-groups:
   proxies:
   - Manual
   - 倍率×10
-  - 倍率×3
   - HongKong
   - United States
   - Singapore
@@ -184,7 +171,6 @@ proxy-groups:
   proxies:
   - Manual
   - 倍率×10
-  - 倍率×3
   - HongKong
   - United States
   - Singapore
@@ -198,7 +184,6 @@ proxy-groups:
   proxies:
   - Manual
   - 倍率×10
-  - 倍率×3
   - HongKong
   - United States
   - Singapore
@@ -212,7 +197,6 @@ proxy-groups:
   proxies:
   - Manual
   - 倍率×10
-  - 倍率×3
   - HongKong
   - United States
   - Singapore
@@ -225,7 +209,6 @@ proxy-groups:
   proxies:
   - Manual
   - 倍率×10
-  - 倍率×3
   - HongKong
   - United States
   - Singapore

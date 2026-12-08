@@ -45,7 +45,7 @@ proxy-groups:
   - Japan
   - Taiwan
   - United States
-# 私密覆写分别注入普通链路、倍率×10 和倍率×3 链路节点；测速包含完整链路。
+# 私密覆写分别注入普通链路和倍率×10 链路节点；测速包含完整链路。
 - name: 静态IP
   type: url-test
   interval: 600
@@ -60,13 +60,6 @@ proxy-groups:
   lazy: true
   include-all: true
   filter: '(?i)^静态IP｜倍率×10｜链路｜'
-- name: 静态IP｜倍率×3
-  type: url-test
-  interval: 600
-  tolerance: 100
-  lazy: true
-  include-all: true
-  filter: '(?i)^静态IP｜倍率×3｜链路｜'
 - name: Manual
   icon: https://github.com/shindgewongxj/WHATSINStash/raw/main/icon/%24tash.png
   type: select
@@ -74,9 +67,7 @@ proxy-groups:
   - 自动兜底
   - 静态IP
   - 静态IP｜倍率×10
-  - 静态IP｜倍率×3
   - 倍率×10
-  - 倍率×3
   - HongKong
   - United States
   - Singapore
@@ -88,10 +79,6 @@ proxy-groups:
   type: select
   include-all: true
   filter: '(?i)^(?!.*静态IP｜).*(?:(?:×|x)\s*10|10\s*倍)'
-- name: 倍率×3
-  type: select
-  include-all: true
-  filter: '(?i)^(?!.*静态IP｜).*(?:(?:×|x)\s*3|3\s*倍)'
 - name: 其他地区
   type: select
   include-all: true
@@ -102,10 +89,8 @@ proxy-groups:
   proxies:
   - 静态IP
   - 静态IP｜倍率×10
-  - 静态IP｜倍率×3
   - Manual
   - 倍率×10
-  - 倍率×3
   - HongKong
   - United States
   - Singapore
@@ -120,9 +105,7 @@ proxy-groups:
   - Manual
   - 静态IP
   - 静态IP｜倍率×10
-  - 静态IP｜倍率×3
   - 倍率×10
-  - 倍率×3
   - HongKong
   - United States
   - Singapore
@@ -136,10 +119,8 @@ proxy-groups:
   proxies:
   - 静态IP
   - 静态IP｜倍率×10
-  - 静态IP｜倍率×3
   - Manual
   - 倍率×10
-  - 倍率×3
   - HongKong
   - United States
   - Singapore
@@ -152,10 +133,8 @@ proxy-groups:
   proxies:
   - 静态IP
   - 静态IP｜倍率×10
-  - 静态IP｜倍率×3
   - Manual
   - 倍率×10
-  - 倍率×3
   - HongKong
   - United States
   - Singapore
@@ -169,10 +148,8 @@ proxy-groups:
   proxies:
   - 静态IP
   - 静态IP｜倍率×10
-  - 静态IP｜倍率×3
   - Manual
   - 倍率×10
-  - 倍率×3
   - HongKong
   - United States
   - Singapore
@@ -185,10 +162,8 @@ proxy-groups:
   proxies:
   - 静态IP
   - 静态IP｜倍率×10
-  - 静态IP｜倍率×3
   - Manual
   - 倍率×10
-  - 倍率×3
   - HongKong
   - United States
   - Singapore
@@ -201,10 +176,8 @@ proxy-groups:
   proxies:
   - 静态IP
   - 静态IP｜倍率×10
-  - 静态IP｜倍率×3
   - Manual
   - 倍率×10
-  - 倍率×3
   - HongKong
   - United States
   - Singapore
@@ -217,10 +190,8 @@ proxy-groups:
   proxies:
   - 静态IP
   - 静态IP｜倍率×10
-  - 静态IP｜倍率×3
   - Manual
   - 倍率×10
-  - 倍率×3
   - HongKong
   - United States
   - Singapore
@@ -233,10 +204,8 @@ proxy-groups:
   proxies:
   - 静态IP
   - 静态IP｜倍率×10
-  - 静态IP｜倍率×3
   - Manual
   - 倍率×10
-  - 倍率×3
   - HongKong
   - United States
   - Singapore
@@ -250,10 +219,8 @@ proxy-groups:
   proxies:
   - 静态IP
   - 静态IP｜倍率×10
-  - 静态IP｜倍率×3
   - Manual
   - 倍率×10
-  - 倍率×3
   - HongKong
   - United States
   - Singapore
@@ -267,10 +234,8 @@ proxy-groups:
   proxies:
   - 静态IP
   - 静态IP｜倍率×10
-  - 静态IP｜倍率×3
   - Manual
   - 倍率×10
-  - 倍率×3
   - HongKong
   - United States
   - Singapore
@@ -283,10 +248,8 @@ proxy-groups:
   proxies:
   - 静态IP
   - 静态IP｜倍率×10
-  - 静态IP｜倍率×3
   - Manual
   - 倍率×10
-  - 倍率×3
   - HongKong
   - United States
   - Singapore
