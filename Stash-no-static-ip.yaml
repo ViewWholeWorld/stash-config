@@ -321,6 +321,11 @@ rule-providers:
     format: text
     interval: 86400
     url: https://github.com/Repcz/Tool/raw/X/Stash/Rules/Epic.list
+  Anthropic:
+    behavior: classical
+    format: yaml
+    interval: 86400
+    url: https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/refs/heads/main/rules/clash/anthropic.yaml
   AI:
     behavior: classical
     format: text
@@ -386,6 +391,7 @@ rules:
 - RULE-SET,AppleServers,Manual
 - RULE-SET,Direct,DIRECT
 - RULE-SET,Reject,REJECT
+- RULE-SET,Anthropic,AI
 - RULE-SET,AI,AI
 - RULE-SET,Telegram,Telegram
 - RULE-SET,Twitter,Social
