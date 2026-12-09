@@ -1,5 +1,5 @@
 name: 第二家机场订阅
-desc: 在覆写列表放在配套的机场订阅覆写下方。
+desc: 与配套的机场订阅覆写一同启用，两份覆写可任意排序。
 arguments-version: 1
 arguments:
   subscription_url:

@@ -41,7 +41,7 @@ dns:
       - '+.googleapis.com'
       - '+.gstatic.com'
       - '+.youtube.com'
-proxy-providers: #!replace
+proxy-providers:
   ProviderA:
     type: http
     url: '${args.subscription_url}'
