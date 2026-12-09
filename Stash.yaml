@@ -1,8 +1,7 @@
 #SUBSCRIBED https://raw.githubusercontent.com/ViewWholeWorld/stash-config/refs/heads/main/Stash.yaml
-# Stash 主配置：配合本地私密覆写使用。
+# Stash 主配置（含静态 IP），配合 remote.static-ip.stoverride 或旧版的本地私密覆写使用。
 # 源配置作者：Repcz（https://github.com/Repcz/Tool），由上传的主配置及覆写整理。
-# 真实订阅地址与 SOCKS5 凭据留在本地覆写中；Tailscale 在各设备内交互登录。
-# 使用前先导入本地私密覆写；切换后停用原六份覆写，避免重复合并。
+# Stash 5.0+ 在设备上填写订阅地址与 SOCKS5 参数，Tailscale 在各设备内交互登录。
 
 mode: rule
 log-level: info
@@ -45,7 +44,7 @@ proxy-groups:
   - Japan
   - Taiwan
   - United States
-# 私密覆写分别注入普通链路和倍率×10 链路节点；测速包含完整链路。
+# 配套覆写分别提供普通链路和倍率×10 链路节点，测速包含完整链路。
 - name: 静态IP
   type: url-test
   interval: 600

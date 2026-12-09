@@ -1,0 +1,40 @@
+name: 机场订阅（无静态 IP）
+desc: 搭配 Stash-no-static-ip.yaml，提供机场订阅和 Tailscale。
+arguments-version: 1
+arguments:
+  subscription_url:
+    type: input
+    title: 第一家机场订阅 URL
+    required: true
+
+dns:
+  follow-rule: true
+  fallback:
+    - https://1.1.1.1/dns-query
+    - https://8.8.8.8/dns-query
+  fallback-filter:
+    geoip: true
+    geoip-code: CN
+    ipcidr:
+      - 240.0.0.0/4
+    domain:
+      - '+.google.com'
+      - '+.googleapis.com'
+      - '+.gstatic.com'
+      - '+.youtube.com'
+proxy-providers: #!replace
+  ProviderA:
+    type: http
+    url: '${args.subscription_url}'
+    benchmark-url: http://www.gstatic.com/generate_204
+    benchmark-timeout: 5
+    interval: 86400
+proxies: #!replace
+  - name: beans
+    type: tailscale
+    dialer-proxy: Manual
+    auto-route-disabled: false
+    direct-peer-udp: true
+rules:
+  - DOMAIN-SUFFIX,tailscale.com,Manual
+  - DOMAIN-SUFFIX,tailscale.net,Manual

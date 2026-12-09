@@ -1,0 +1,129 @@
+name: 机场订阅与静态 IP
+desc: 搭配 Stash.yaml，提供机场订阅、静态 SOCKS5 链路和 Tailscale。
+arguments-version: 1
+arguments:
+  subscription_url:
+    type: input
+    title: 第一家机场订阅 URL
+    required: true
+  socks5_server:
+    type: input
+    title: SOCKS5 服务器地址
+    required: true
+  socks5_port:
+    type: input
+    value-type: integer
+    title: SOCKS5 端口
+    required: true
+    minimum: 1
+    maximum: 65535
+  socks5_username:
+    type: input
+    title: SOCKS5 用户名
+    required: true
+  socks5_password:
+    type: input
+    title: SOCKS5 密码
+    required: true
+
+dns:
+  follow-rule: true
+  fallback:
+    - https://1.1.1.1/dns-query
+    - https://8.8.8.8/dns-query
+  fallback-filter:
+    geoip: true
+    geoip-code: CN
+    ipcidr:
+      - 240.0.0.0/4
+    domain:
+      - '+.google.com'
+      - '+.googleapis.com'
+      - '+.gstatic.com'
+      - '+.youtube.com'
+proxy-providers: #!replace
+  ProviderA:
+    type: http
+    url: '${args.subscription_url}'
+    benchmark-url: http://www.gstatic.com/generate_204
+    benchmark-timeout: 5
+    interval: 86400
+proxies: #!replace
+  - name: 静态IP｜链路｜香港
+    type: socks5
+    server: '${args.socks5_server}'
+    port: '${args.socks5_port}'
+    username: '${args.socks5_username}'
+    password: '${args.socks5_password}'
+    dialer-proxy: HongKong
+  - name: 静态IP｜链路｜新加坡
+    type: socks5
+    server: '${args.socks5_server}'
+    port: '${args.socks5_port}'
+    username: '${args.socks5_username}'
+    password: '${args.socks5_password}'
+    dialer-proxy: Singapore
+  - name: 静态IP｜链路｜日本
+    type: socks5
+    server: '${args.socks5_server}'
+    port: '${args.socks5_port}'
+    username: '${args.socks5_username}'
+    password: '${args.socks5_password}'
+    dialer-proxy: Japan
+  - name: 静态IP｜链路｜台湾
+    type: socks5
+    server: '${args.socks5_server}'
+    port: '${args.socks5_port}'
+    username: '${args.socks5_username}'
+    password: '${args.socks5_password}'
+    dialer-proxy: Taiwan
+  - name: 静态IP｜链路｜美国
+    type: socks5
+    server: '${args.socks5_server}'
+    port: '${args.socks5_port}'
+    username: '${args.socks5_username}'
+    password: '${args.socks5_password}'
+    dialer-proxy: United States
+  - name: 静态IP｜倍率×10｜链路｜香港
+    type: socks5
+    server: '${args.socks5_server}'
+    port: '${args.socks5_port}'
+    username: '${args.socks5_username}'
+    password: '${args.socks5_password}'
+    dialer-proxy: 倍率×10
+  - name: 静态IP｜倍率×10｜链路｜新加坡
+    type: socks5
+    server: '${args.socks5_server}'
+    port: '${args.socks5_port}'
+    username: '${args.socks5_username}'
+    password: '${args.socks5_password}'
+    dialer-proxy: 倍率×10
+  - name: 静态IP｜倍率×10｜链路｜日本
+    type: socks5
+    server: '${args.socks5_server}'
+    port: '${args.socks5_port}'
+    username: '${args.socks5_username}'
+    password: '${args.socks5_password}'
+    dialer-proxy: 倍率×10
+  - name: 静态IP｜倍率×10｜链路｜台湾
+    type: socks5
+    server: '${args.socks5_server}'
+    port: '${args.socks5_port}'
+    username: '${args.socks5_username}'
+    password: '${args.socks5_password}'
+    dialer-proxy: 倍率×10
+  - name: 静态IP｜倍率×10｜链路｜美国
+    type: socks5
+    server: '${args.socks5_server}'
+    port: '${args.socks5_port}'
+    username: '${args.socks5_username}'
+    password: '${args.socks5_password}'
+    dialer-proxy: 倍率×10
+  - name: beans
+    type: tailscale
+    dialer-proxy: Manual
+    auto-route-disabled: false
+    direct-peer-udp: true
+rules:
+  - DOMAIN-SUFFIX,tailscale.com,Manual
+  - DOMAIN-SUFFIX,tailscale.net,Manual

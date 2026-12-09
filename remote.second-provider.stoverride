@@ -1,0 +1,16 @@
+name: 第二家机场订阅
+desc: 在覆写列表放在配套的机场订阅覆写下方。
+arguments-version: 1
+arguments:
+  subscription_url:
+    type: input
+    title: 第二家机场订阅 URL
+    required: true
+
+proxy-providers:
+  ProviderB:
+    type: http
+    url: '${args.subscription_url}'
+    benchmark-url: http://www.gstatic.com/generate_204
+    benchmark-timeout: 5
+    interval: 86400

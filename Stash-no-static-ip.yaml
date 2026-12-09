@@ -1,8 +1,7 @@
 #SUBSCRIBED https://raw.githubusercontent.com/ViewWholeWorld/stash-config/refs/heads/main/Stash-no-static-ip.yaml
-# Stash 主配置：配合本地私密覆写使用。
+# Stash 主配置（无静态 IP），配合 remote.no-static-ip.stoverride 或旧版的本地私密覆写使用。
 # 源配置作者：Repcz（https://github.com/Repcz/Tool），由上传的主配置及覆写整理。
-# 真实订阅地址留在本地覆写中；Tailscale 在各设备内交互登录。
-# 使用前先导入本地私密覆写；仅启用配套的无固定出口覆写，避免重复合并。
+# Stash 5.0+ 在设备上填写订阅地址，Tailscale 在各设备内交互登录。
 
 mode: rule
 log-level: info
