@@ -390,6 +390,10 @@ rules:
 - RULE-SET,AppleServers,Manual
 - RULE-SET,Direct,DIRECT
 - RULE-SET,Reject,REJECT
+# AI.list 包含 api.github.com，Anthropic 也可能在 macOS 按 Claude 进程提前匹配。
+- DOMAIN,github.com,Global
+- DOMAIN,api.github.com,Global
+- DOMAIN,raw.githubusercontent.com,Global
 - RULE-SET,Anthropic,AI
 - RULE-SET,AI,AI
 - RULE-SET,Telegram,Telegram
@@ -399,7 +403,7 @@ rules:
 - RULE-SET,Steam,Game
 - RULE-SET,Epic,Game
 - RULE-SET,Google,Google
-- RULE-SET,Github,Microsoft
+- RULE-SET,Github,Global
 - RULE-SET,Microsoft,Microsoft
 - RULE-SET,Emby,Emby
 - RULE-SET,Spotify,Spotify

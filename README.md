@@ -38,7 +38,8 @@ Stash 默认把覆写规则插到现有规则之前。迁移时检查宽泛后�
 ## 策略与 DNS
 
 - 地区组通过 `include-all: true` 从已启用的订阅按节点名称筛选，不依赖订阅集名称。普通地区组排除静态链路和高倍率节点。普通 `倍率×10` 只匹配符合命名的十倍倍率节点，排除静态链路。
-- 含静态 IP 的模板用同一组 SOCKS5 参数生成十条节点。五条普通链路分别经香港、新加坡、日本、台湾、美国，五条十倍链路都经 `倍率×10`。两类出口各自进入 `静态IP` 和 `静态IP｜倍率×10`。无静态 IP 的版本中，AI、社交等业务组首选 `Manual`，其首选是 `自动兜底`。
+- 含静态 IP 的模板用同一组 SOCKS5 参数生成六条节点。`静态IP` 包含分别经香港、新加坡、日本、台湾、美国的五条普通链路。`静态IP｜倍率×10` 仅包含 `静态IP｜倍率×10｜链路｜统一入口`，经 `倍率×10` 连接。无静态 IP 的版本中，AI、社交等业务组首选 `Manual`，其首选是 `自动兜底`。
+- 两套主配置都将 GitHub 网页、HTTPS Git、raw 下载和 API 交给 `Global`。`github.com`、`raw.githubusercontent.com` 和 `api.github.com` 的精确规则先于 AI 规则集匹配，覆盖 AI 集合中的 API 规则和 macOS 上 Anthropic 集合的 Claude 进程规则。
 - 主配置将 `usemagpie.ai` 和 `codex.zhuanyedaili.com` 优先交给 `Manual`。GFWList 规则位于 LAN 规则之后、`GEOIP,CN,DIRECT` 和 `MATCH,Final` 之前，交由独立的 `GFWList` 组，首选 `Global`。
 - 主配置对 `geosite:cn` 使用阿里 DoH，常规 `nameserver` 使用 Cloudflare 和 Google DoH。配套覆写沿用原示例的 Fallback DNS 和过滤列表，例如 Google、YouTube 指定域名在需要真实解析时走 Fallback DNS。境外 DoH 的连接走 `自动兜底`，Bootstrap 和代理节点域名使用独立的阿里 DoH。保留主配置的 Fake-IP 过滤。
 - `自动兜底` 纳入香港、新加坡、日本、台湾、美国地区组。订阅每 86400 秒检查更新，提供的测速目标是 Google 的 HTTP 204，超时 5 秒。策略组的测速设置由主配置决定。[Stash 策略组文档](https://stash.wiki/proxy-protocols/proxy-groups) · [Stash 延迟测试文档](https://stash.wiki/proxy-protocols/proxy-benchmark)
@@ -49,6 +50,8 @@ Stash 默认把覆写规则插到现有规则之前。迁移时检查宽泛后�
 
 - [含静态 IP 的本地覆写示例](https://raw.githubusercontent.com/ViewWholeWorld/stash-config/main/local.example.stoverride)
 - [无静态 IP 的本地覆写示例](https://raw.githubusercontent.com/ViewWholeWorld/stash-config/main/local.no-static-ip.example.stoverride)
+
+已有含静态 IP 的私密覆写仍可配合新版主配置使用，组内会继续显示旧覆写提供的倍率×10 节点。要合并成单条，请在设备上备份并编辑私密覆写，将其中一条倍率×10 链路改名为 `静态IP｜倍率×10｜链路｜统一入口`，删除其余四条。若个人规则直接引用旧节点名，请同步更新引用。
 
 ## 来源与验证
 

@@ -84,35 +84,7 @@ proxies: #!replace
     username: '${args.socks5_username}'
     password: '${args.socks5_password}'
     dialer-proxy: United States
-  - name: 静态IP｜倍率×10｜链路｜香港
-    type: socks5
-    server: '${args.socks5_server}'
-    port: '${args.socks5_port}'
-    username: '${args.socks5_username}'
-    password: '${args.socks5_password}'
-    dialer-proxy: 倍率×10
-  - name: 静态IP｜倍率×10｜链路｜新加坡
-    type: socks5
-    server: '${args.socks5_server}'
-    port: '${args.socks5_port}'
-    username: '${args.socks5_username}'
-    password: '${args.socks5_password}'
-    dialer-proxy: 倍率×10
-  - name: 静态IP｜倍率×10｜链路｜日本
-    type: socks5
-    server: '${args.socks5_server}'
-    port: '${args.socks5_port}'
-    username: '${args.socks5_username}'
-    password: '${args.socks5_password}'
-    dialer-proxy: 倍率×10
-  - name: 静态IP｜倍率×10｜链路｜台湾
-    type: socks5
-    server: '${args.socks5_server}'
-    port: '${args.socks5_port}'
-    username: '${args.socks5_username}'
-    password: '${args.socks5_password}'
-    dialer-proxy: 倍率×10
-  - name: 静态IP｜倍率×10｜链路｜美国
+  - name: 静态IP｜倍率×10｜链路｜统一入口
     type: socks5
     server: '${args.socks5_server}'
     port: '${args.socks5_port}'
