@@ -1,0 +1,15 @@
+name: DNS 测试 · Fake-IP
+dns:
+  fake-ip-filter: #!replace
+    - '+.lan'
+    - '+.local'
+    - '+.cmpassport.com'
+    - id6.me
+    - open.e.189.cn
+    - mdn.open.wo.cn
+    - opencloud.wostore.cn
+    - auth.wosms.cn
+    - '+.10099.com.cn'
+    - '+.msftconnecttest.com'
+    - '+.msftncsi.com'
+    - lancache.steamcontent.com

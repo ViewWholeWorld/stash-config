@@ -1,0 +1,4 @@
+name: DNS 测试 · 关闭 Fallback
+dns:
+  fallback: #!replace
+    []

@@ -44,6 +44,15 @@ Stash 默认把覆写规则插到现有规则之前。迁移时检查宽泛后�
 - 主配置对 `geosite:cn` 使用阿里 DoH，常规 `nameserver` 使用 Cloudflare 和 Google DoH。配套覆写沿用原示例的 Fallback DNS 和过滤列表，例如 Google、YouTube 指定域名在需要真实解析时走 Fallback DNS。境外 DoH 的连接走 `自动兜底`，Bootstrap 和代理节点域名使用独立的阿里 DoH。保留主配置的 Fake-IP 过滤。
 - `自动兜底` 纳入香港、新加坡、日本、台湾、美国地区组。订阅每 86400 秒检查更新，提供的测速目标是 Google 的 HTTP 204，超时 5 秒。策略组的测速设置由主配置决定。[Stash 策略组文档](https://stash.wiki/proxy-protocols/proxy-groups) · [Stash 延迟测试文档](https://stash.wiki/proxy-protocols/proxy-benchmark)
 
+## 可选 DNS 测试
+
+在 Stash 的覆写列表用下方 URL 下载。沿用已安装的主配置、机场覆写和已填写的参数。先在两项都关闭时记录基线，再一次只启用一项。禁用该测试覆写即可恢复基线，再切换到另一项。
+
+- **Fake-IP**。把测试覆写排在配套覆写下方、独立的私人 DNS 覆写上方。它从基线过滤列表移除 `*`，保留具体例外。私人 DNS 可继续添加例外。若私人 DNS 整组替换 `fake-ip-filter` 或含全局通配，可能盖过测试效果。[下载 Fake-IP 测试覆写](https://raw.githubusercontent.com/ViewWholeWorld/stash-config/main/remote.test-fake-ip.stoverride)
+- **关闭 Fallback DNS**。把测试覆写排在配套覆写和私人 DNS 覆写下方。它会临时清空所有 `fallback` 服务器，包括私人 DNS 设置的备用服务器。此时 `fallback-filter` 不生效，`nameserver`、`nameserver-policy` 和其他独立解析设置仍按原配置使用。[下载 Fallback DNS 测试覆写](https://raw.githubusercontent.com/ViewWholeWorld/stash-config/main/remote.test-no-fallback.stoverride)
+
+[Stash 覆写顺序与合并规则](https://stash.wiki/configuration/override#合并规则) · [Stash DNS 文档](https://stash.wiki/features/dns-server)
+
 ## 旧版 Stash 与本地覆写
 
 原本地覆写仍可搭配对应主配置使用。需要重新配置时，下载对应示例，在本地填入自己的值，删除未使用的占位订阅，再导入 Stash；同一套设置只启用一种配套覆写。
