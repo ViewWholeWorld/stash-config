@@ -75,7 +75,10 @@ proxy-groups:
   - 其他地区
   - DIRECT
 - name: 倍率×10
-  type: select
+  type: url-test
+  interval: 600
+  tolerance: 100
+  lazy: true
   include-all: true
   filter: '(?i)^(?!.*静态IP｜).*(?:(?:×|x)\s*10|10\s*倍)'
 - name: 其他地区
