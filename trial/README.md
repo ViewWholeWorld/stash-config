@@ -12,6 +12,8 @@
 - **机场覆写二选一**。两条链接用 [airports-2.stoverride](airports-2.stoverride)，三条用 [airports-3.stoverride](airports-3.stoverride)。三机场表单的 C 填日常用的订阅。参数分别保存在各设备的各份覆写中，切换机场覆写需另填一次。两份主配置可以复用同一份已填的机场覆写。
 - **可选**。如果公网 Emby 服务器没有命中公共规则，导入 [emby.stoverride](emby.stoverride)，填一个服务器域名，如 `emby.example.org`。该域名及子域名会优先交给 Emby。不要填协议、端口、路径或共享 CDN 的根域名。独立媒体域名可在个人规则中另加 `DOMAIN-SUFFIX,media.example.org,Emby`。局域网服务器通常保留直连即可。
 
+- **可选的 nvenix 节点 DNS**（Stash 5.1+）。停用旧版后，[导入覆写](https://link.stash.ws/install-override/raw.githubusercontent.com/ViewWholeWorld/stash-config/main/trial/nvenix-dns.stoverride)或[下载模板](nvenix-dns.stoverride)，在设备上填写域名和 IP 两条完整 DoH 地址。仅匹配 `*.acckio.com` 和 `sb.nyyen.com` 的节点域名，其他节点沿用主配置的默认 DNS。不同机场共用这些域名时同样会命中。
+
 ## 自定义机场名
 
 在已安装的双机场或三机场覆写中打开「参数」，在每条订阅上方填写显示名称。例如把 B 改成「蓝海」，「高质量」的首选就会显示为「蓝海」，进入后可选「蓝海｜自动」「蓝海｜香港」和具体节点。沿用默认名称时仍显示「机场A」「机场B」「机场C」。
