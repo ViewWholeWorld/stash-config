@@ -564,121 +564,145 @@ rule-providers:
     format: text
     interval: 86400
     url: https://github.com/Repcz/Tool/raw/X/Stash/Rules/Direct.list
+    type: http
   Lan:
     behavior: classical
     format: text
     interval: 86400
     url: https://github.com/Repcz/Tool/raw/X/Stash/Rules/Lan.list
+    type: http
   Reject:
     behavior: classical
     format: text
     interval: 86400
     url: https://github.com/Repcz/Tool/raw/X/Stash/Rules/Reject.list
+    type: http
   AppleServers:
     behavior: classical
     format: text
     interval: 86400
     url: https://github.com/Repcz/Tool/raw/X/Stash/Rules/AppleServers.list
+    type: http
   Microsoft:
     behavior: classical
     format: text
     interval: 86400
     url: https://github.com/Repcz/Tool/raw/X/Stash/Rules/Microsoft.list
+    type: http
   Github:
     behavior: classical
     format: text
     interval: 86400
     url: https://github.com/Repcz/Tool/raw/X/Stash/Rules/Github.list
+    type: http
   Google:
     behavior: classical
     format: text
     interval: 86400
     url: https://github.com/Repcz/Tool/raw/X/Stash/Rules/Google.list
+    type: http
   Telegram:
     behavior: classical
     format: text
     interval: 86400
     url: https://github.com/Repcz/Tool/raw/X/Stash/Rules/Telegram.list
+    type: http
   Twitter:
     behavior: classical
     format: text
     interval: 86400
     url: https://github.com/Repcz/Tool/raw/X/Stash/Rules/Twitter.list
+    type: http
   Facebook:
     behavior: classical
     format: text
     interval: 86400
     url: https://github.com/Repcz/Tool/raw/X/Stash/Rules/Facebook.list
+    type: http
   Steam:
     behavior: classical
     format: text
     interval: 86400
     url: https://github.com/Repcz/Tool/raw/X/Stash/Rules/Steam.list
+    type: http
   Epic:
     behavior: classical
     format: text
     interval: 86400
     url: https://github.com/Repcz/Tool/raw/X/Stash/Rules/Epic.list
+    type: http
   Anthropic:
     behavior: classical
     format: yaml
     interval: 86400
     url: https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/refs/heads/main/rules/clash/anthropic.yaml
+    type: http
   AI:
     behavior: classical
     format: text
     interval: 86400
     url: https://github.com/Repcz/Tool/raw/X/Stash/Rules/AI.list
+    type: http
   Emby:
     behavior: classical
     format: text
     interval: 86400
     url: https://github.com/Repcz/Tool/raw/X/Stash/Rules/Emby.list
+    type: http
   Spotify:
     behavior: classical
     format: text
     interval: 86400
     url: https://github.com/Repcz/Tool/raw/X/Stash/Rules/Spotify.list
+    type: http
   Bahamut:
     behavior: classical
     format: text
     interval: 86400
     url: https://github.com/Repcz/Tool/raw/X/Stash/Rules/Bahamut.list
+    type: http
   Netflix:
     behavior: classical
     format: text
     interval: 86400
     url: https://github.com/Repcz/Tool/raw/X/Stash/Rules/Netflix.list
+    type: http
   Disney:
     behavior: classical
     format: text
     interval: 86400
     url: https://github.com/Repcz/Tool/raw/X/Stash/Rules/Disney.list
+    type: http
   PrimeVideo:
     behavior: classical
     format: text
     interval: 86400
     url: https://github.com/Repcz/Tool/raw/X/Stash/Rules/PrimeVideo.list
+    type: http
   HBO:
     behavior: classical
     format: text
     interval: 86400
     url: https://github.com/Repcz/Tool/raw/X/Stash/Rules/HBO.list
+    type: http
   TikTok:
     behavior: classical
     format: text
     interval: 86400
     url: https://github.com/Repcz/Tool/raw/X/Stash/Rules/TikTok.list
+    type: http
   Proxy:
     behavior: classical
     format: text
     interval: 86400
     url: https://github.com/Repcz/Tool/raw/X/Stash/Rules/Proxy.list
+    type: http
   GFWList:
     behavior: domain
     format: yaml
     interval: 21600
     url: https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/gfw.txt
+    type: http
 rules:
 - DOMAIN-SUFFIX,tailscale.com,Manual
 - DOMAIN-SUFFIX,tailscale.net,Manual
