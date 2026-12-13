@@ -1,0 +1,255 @@
+name: 分流试用｜三机场
+desc: 两份试用主配置通用。只启用一份机场覆写。A 负责大流量，B 负责高质量，日常默认用C。
+arguments-version: 1
+arguments:
+  subscription_a:
+    type: input
+    title: 机场 A 订阅 URL（大流量）
+    required: true
+  subscription_b:
+    type: input
+    title: 机场 B 订阅 URL（高质量）
+    required: true
+  subscription_c:
+    type: input
+    title: 机场 C 订阅 URL（日常）
+    required: true
+
+proxy-providers:
+  ProviderA:
+    type: http
+    url: '${args.subscription_a}'
+    benchmark-url: http://www.gstatic.com/generate_204
+    benchmark-timeout: 5
+    interval: 86400
+  ProviderB:
+    type: http
+    url: '${args.subscription_b}'
+    benchmark-url: http://www.gstatic.com/generate_204
+    benchmark-timeout: 5
+    interval: 86400
+  ProviderC:
+    type: http
+    url: '${args.subscription_c}'
+    benchmark-url: http://www.gstatic.com/generate_204
+    benchmark-timeout: 5
+    interval: 86400
+
+# 每个用途可以独立选择机场。只有手动操作才会换机场。
+proxy-groups: #!append
+- name: 大流量
+  type: select
+  proxies:
+  - 机场A
+  - 机场B
+  - 机场C
+- name: 高质量
+  type: select
+  proxies:
+  - 机场B
+  - 机场A
+  - 机场C
+- name: 日常
+  type: select
+  proxies:
+  - 机场C
+  - 机场A
+  - 机场B
+
+# 先列自动和地区选项，再提供本订阅的全部节点供手选。
+- name: 机场A
+  type: select
+  proxies:
+  - 机场A｜自动
+  - 机场A｜香港
+  - 机场A｜新加坡
+  - 机场A｜日本
+  - 机场A｜台湾
+  - 机场A｜美国
+  use:
+  - ProviderA
+- name: 机场A｜自动
+  type: url-test
+  hidden: true
+  interval: 600
+  tolerance: 100
+  lazy: true
+  use:
+  - ProviderA
+- name: 机场A｜香港
+  type: url-test
+  hidden: true
+  interval: 600
+  tolerance: 100
+  lazy: true
+  use:
+  - ProviderA
+  filter: '(?i)(?:🇭🇰|香港|(\b(HK|Hong)\b))'
+- name: 机场A｜新加坡
+  type: url-test
+  hidden: true
+  interval: 600
+  tolerance: 100
+  lazy: true
+  use:
+  - ProviderA
+  filter: '(?i)(?:🇸🇬|新加坡|狮|(\b(SG|Singapore)\b))'
+- name: 机场A｜日本
+  type: url-test
+  hidden: true
+  interval: 600
+  tolerance: 100
+  lazy: true
+  use:
+  - ProviderA
+  filter: '(?i)(?:🇯🇵|日本|东京|(\b(JP|Japan)\b))'
+- name: 机场A｜台湾
+  type: url-test
+  hidden: true
+  interval: 600
+  tolerance: 100
+  lazy: true
+  use:
+  - ProviderA
+  filter: '(?i)(?:🇨🇳|🇹🇼|台湾|(\b(TW|Tai|Taiwan)\b))'
+- name: 机场A｜美国
+  type: url-test
+  hidden: true
+  interval: 600
+  tolerance: 100
+  lazy: true
+  use:
+  - ProviderA
+  filter: '(?i)(?:🇺🇸|美国|洛杉矶|圣何塞|(\b(US|United States)\b))'
+
+# 先列自动和地区选项，再提供本订阅的全部节点供手选。
+- name: 机场B
+  type: select
+  proxies:
+  - 机场B｜自动
+  - 机场B｜香港
+  - 机场B｜新加坡
+  - 机场B｜日本
+  - 机场B｜台湾
+  - 机场B｜美国
+  use:
+  - ProviderB
+- name: 机场B｜自动
+  type: url-test
+  hidden: true
+  interval: 600
+  tolerance: 100
+  lazy: true
+  use:
+  - ProviderB
+- name: 机场B｜香港
+  type: url-test
+  hidden: true
+  interval: 600
+  tolerance: 100
+  lazy: true
+  use:
+  - ProviderB
+  filter: '(?i)(?:🇭🇰|香港|(\b(HK|Hong)\b))'
+- name: 机场B｜新加坡
+  type: url-test
+  hidden: true
+  interval: 600
+  tolerance: 100
+  lazy: true
+  use:
+  - ProviderB
+  filter: '(?i)(?:🇸🇬|新加坡|狮|(\b(SG|Singapore)\b))'
+- name: 机场B｜日本
+  type: url-test
+  hidden: true
+  interval: 600
+  tolerance: 100
+  lazy: true
+  use:
+  - ProviderB
+  filter: '(?i)(?:🇯🇵|日本|东京|(\b(JP|Japan)\b))'
+- name: 机场B｜台湾
+  type: url-test
+  hidden: true
+  interval: 600
+  tolerance: 100
+  lazy: true
+  use:
+  - ProviderB
+  filter: '(?i)(?:🇨🇳|🇹🇼|台湾|(\b(TW|Tai|Taiwan)\b))'
+- name: 机场B｜美国
+  type: url-test
+  hidden: true
+  interval: 600
+  tolerance: 100
+  lazy: true
+  use:
+  - ProviderB
+  filter: '(?i)(?:🇺🇸|美国|洛杉矶|圣何塞|(\b(US|United States)\b))'
+
+# 先列自动和地区选项，再提供本订阅的全部节点供手选。
+- name: 机场C
+  type: select
+  proxies:
+  - 机场C｜自动
+  - 机场C｜香港
+  - 机场C｜新加坡
+  - 机场C｜日本
+  - 机场C｜台湾
+  - 机场C｜美国
+  use:
+  - ProviderC
+- name: 机场C｜自动
+  type: url-test
+  hidden: true
+  interval: 600
+  tolerance: 100
+  lazy: true
+  use:
+  - ProviderC
+- name: 机场C｜香港
+  type: url-test
+  hidden: true
+  interval: 600
+  tolerance: 100
+  lazy: true
+  use:
+  - ProviderC
+  filter: '(?i)(?:🇭🇰|香港|(\b(HK|Hong)\b))'
+- name: 机场C｜新加坡
+  type: url-test
+  hidden: true
+  interval: 600
+  tolerance: 100
+  lazy: true
+  use:
+  - ProviderC
+  filter: '(?i)(?:🇸🇬|新加坡|狮|(\b(SG|Singapore)\b))'
+- name: 机场C｜日本
+  type: url-test
+  hidden: true
+  interval: 600
+  tolerance: 100
+  lazy: true
+  use:
+  - ProviderC
+  filter: '(?i)(?:🇯🇵|日本|东京|(\b(JP|Japan)\b))'
+- name: 机场C｜台湾
+  type: url-test
+  hidden: true
+  interval: 600
+  tolerance: 100
+  lazy: true
+  use:
+  - ProviderC
+  filter: '(?i)(?:🇨🇳|🇹🇼|台湾|(\b(TW|Tai|Taiwan)\b))'
+- name: 机场C｜美国
+  type: url-test
+  hidden: true
+  interval: 600
+  tolerance: 100
+  lazy: true
+  use:
+  - ProviderC
+  filter: '(?i)(?:🇺🇸|美国|洛杉矶|圣何塞|(\b(US|United States)\b))'
