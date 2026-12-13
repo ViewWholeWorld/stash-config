@@ -12,7 +12,8 @@
 - **机场覆写二选一**。两条链接用 [airports-2.stoverride](airports-2.stoverride)，三条用 [airports-3.stoverride](airports-3.stoverride)。三机场表单的 C 填日常用的订阅。参数分别保存在各设备的各份覆写中，切换机场覆写需另填一次。两份主配置可以复用同一份已填的机场覆写。
 - **可选**。如果公网 Emby 服务器没有命中公共规则，导入 [emby.stoverride](emby.stoverride)，填一个服务器域名，如 `emby.example.org`。该域名及子域名会优先交给 Emby。不要填协议、端口、路径或共享 CDN 的根域名。独立媒体域名可在个人规则中另加 `DOMAIN-SUFFIX,media.example.org,Emby`。局域网服务器通常保留直连即可。
 
-- **可选的 nvenix 节点 DNS**（Stash 5.1+）。停用旧版后，[导入覆写](https://link.stash.ws/install-override/raw.githubusercontent.com/ViewWholeWorld/stash-config/main/trial/nvenix-dns.stoverride)或[下载模板](nvenix-dns.stoverride)，在设备上填写域名和 IP 两条完整 DoH 地址。仅匹配 `*.acckio.com` 和 `sb.nyyen.com` 的节点域名，其他节点沿用主配置的默认 DNS。不同机场共用这些域名时同样会命中。
+- **可选的 nvenix 节点 DNS**（Stash 5.1+）。沿原地址更新到 v1.4，或停用旧版后[导入覆写](https://link.stash.ws/install-override/raw.githubusercontent.com/ViewWholeWorld/stash-config/main/trial/nvenix-dns.stoverride)。在设备上分别填写使用域名和 IP 的完整 DoH 地址。仅匹配 `*.acckio.com` 和 `sb.nyyen.com` 的节点域名，不同机场共用这些域名时同样会命中。
+- [v1.4 模板](nvenix-dns.stoverride)同时声明默认节点 DNS，使用 `#!replace` 将列表设为仓库四份主配置使用的阿里 DoH，避免重复添加。若另有自定义默认节点 DNS，请将该自定义覆写放在 nvenix 下方并用 `#!replace` 指定所需列表。
 
 ## 自定义机场名
 
