@@ -1,0 +1,32 @@
+name: 分流试用｜静态 IP
+desc: 仅搭配 Stash-static.yaml 和一份试用机场覆写。上游在「静态中转」中切换。
+arguments-version: 1
+arguments:
+  socks5_server:
+    type: input
+    title: SOCKS5 服务器地址
+    required: true
+  socks5_port:
+    type: input
+    value-type: integer
+    title: SOCKS5 端口
+    required: true
+    minimum: 1
+    maximum: 65535
+  socks5_username:
+    type: input
+    title: SOCKS5 用户名
+    required: true
+  socks5_password:
+    type: input
+    title: SOCKS5 密码
+    required: true
+
+proxies:
+  - name: 静态IP
+    type: socks5
+    server: '${args.socks5_server}'
+    port: '${args.socks5_port}'
+    username: '${args.socks5_username}'
+    password: '${args.socks5_password}'
+    dialer-proxy: 静态中转

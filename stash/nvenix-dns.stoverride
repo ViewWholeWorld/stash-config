@@ -1,0 +1,29 @@
+name: 'nvenix 专用节点 DNS（双 DoH v1.4）'
+desc: '仅对 *.acckio.com 和 sb.nyyen.com 节点使用双 DoH。默认节点 DNS 设为阿里 DoH。请停用旧版。'
+version: '1.4'
+arguments-version: 1
+arguments:
+  nvenix_doh_domain:
+    type: input
+    title: 'nvenix DoH（域名地址）'
+    description: '粘贴使用域名的完整 HTTPS 地址，保留端口和 /dns-query 路径。'
+    required: true
+    max-length: 2048
+  nvenix_doh_ip:
+    type: input
+    title: 'nvenix DoH（IP 地址）'
+    description: '粘贴使用 IP 的完整 HTTPS 地址，保留 /dns-query 路径。'
+    required: true
+    max-length: 2048
+
+dns:
+  # 同时声明策略所需的默认列表。使用仓库主配置的值，避免合并时重复添加。
+  proxy-server-nameserver: #!replace
+    - https://223.5.5.5/dns-query
+  proxy-server-nameserver-policy:
+    '*.acckio.com':
+      - '${args.nvenix_doh_domain}'
+      - '${args.nvenix_doh_ip}'
+    'sb.nyyen.com':
+      - '${args.nvenix_doh_domain}'
+      - '${args.nvenix_doh_ip}'

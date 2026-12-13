@@ -1,0 +1,12 @@
+name: 分流试用｜自定义 Emby
+desc: 两份试用主配置通用。为未收录的公网 Emby 服务器及其子域名指定 Emby 策略。
+arguments-version: 1
+arguments:
+  emby_domain:
+    type: input
+    title: Emby 服务器域名
+    description: 只填域名，如 emby.example.org。省略协议、端口、路径和通配符。请勿填写共享 CDN 的根域名。
+    required: true
+
+rules:
+  - 'DOMAIN-SUFFIX,${args.emby_domain},Emby'

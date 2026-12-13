@@ -1,0 +1,273 @@
+name: 分流试用｜三机场
+desc: 两份试用主配置通用。只启用一份机场覆写。A 负责大流量，B 负责高质量，日常默认用C。
+arguments-version: 1
+arguments:
+  airport_name_a:
+    type: input
+    title: 机场 A 显示名称
+    description: 用于机场和地区策略组。请填唯一简称，避免与大流量、高质量、日常等策略重名。
+    default: 机场A
+    required: true
+  subscription_a:
+    type: input
+    title: 机场 A 订阅 URL（大流量）
+    required: true
+  airport_name_b:
+    type: input
+    title: 机场 B 显示名称
+    description: 用于机场和地区策略组。请填唯一简称，避免与大流量、高质量、日常等策略重名。
+    default: 机场B
+    required: true
+  subscription_b:
+    type: input
+    title: 机场 B 订阅 URL（高质量）
+    required: true
+  airport_name_c:
+    type: input
+    title: 机场 C 显示名称
+    description: 用于机场和地区策略组。请填唯一简称，避免与大流量、高质量、日常等策略重名。
+    default: 机场C
+    required: true
+  subscription_c:
+    type: input
+    title: 机场 C 订阅 URL（日常）
+    required: true
+
+proxy-providers:
+  ProviderA:
+    type: http
+    url: '${args.subscription_a}'
+    benchmark-url: http://www.gstatic.com/generate_204
+    benchmark-timeout: 5
+    interval: 86400
+  ProviderB:
+    type: http
+    url: '${args.subscription_b}'
+    benchmark-url: http://www.gstatic.com/generate_204
+    benchmark-timeout: 5
+    interval: 86400
+  ProviderC:
+    type: http
+    url: '${args.subscription_c}'
+    benchmark-url: http://www.gstatic.com/generate_204
+    benchmark-timeout: 5
+    interval: 86400
+
+# 每个用途可以独立选择机场。只有手动操作才会换机场。
+proxy-groups: #!append
+- name: 大流量
+  type: select
+  proxies:
+  - '${args.airport_name_a}'
+  - '${args.airport_name_b}'
+  - '${args.airport_name_c}'
+- name: 高质量
+  type: select
+  proxies:
+  - '${args.airport_name_b}'
+  - '${args.airport_name_a}'
+  - '${args.airport_name_c}'
+- name: 日常
+  type: select
+  proxies:
+  - '${args.airport_name_c}'
+  - '${args.airport_name_a}'
+  - '${args.airport_name_b}'
+
+# 先列自动和地区选项，再提供本订阅的全部节点供手选。
+- name: '${args.airport_name_a}'
+  type: select
+  proxies:
+  - '${args.airport_name_a}｜自动'
+  - '${args.airport_name_a}｜香港'
+  - '${args.airport_name_a}｜新加坡'
+  - '${args.airport_name_a}｜日本'
+  - '${args.airport_name_a}｜台湾'
+  - '${args.airport_name_a}｜美国'
+  use:
+  - ProviderA
+- name: '${args.airport_name_a}｜自动'
+  type: url-test
+  hidden: true
+  interval: 600
+  tolerance: 100
+  lazy: true
+  use:
+  - ProviderA
+- name: '${args.airport_name_a}｜香港'
+  type: url-test
+  hidden: true
+  interval: 600
+  tolerance: 100
+  lazy: true
+  use:
+  - ProviderA
+  filter: '(?i)(?:🇭🇰|香港|(\b(HK|Hong)\b))'
+- name: '${args.airport_name_a}｜新加坡'
+  type: url-test
+  hidden: true
+  interval: 600
+  tolerance: 100
+  lazy: true
+  use:
+  - ProviderA
+  filter: '(?i)(?:🇸🇬|新加坡|狮|(\b(SG|Singapore)\b))'
+- name: '${args.airport_name_a}｜日本'
+  type: url-test
+  hidden: true
+  interval: 600
+  tolerance: 100
+  lazy: true
+  use:
+  - ProviderA
+  filter: '(?i)(?:🇯🇵|日本|东京|(\b(JP|Japan)\b))'
+- name: '${args.airport_name_a}｜台湾'
+  type: url-test
+  hidden: true
+  interval: 600
+  tolerance: 100
+  lazy: true
+  use:
+  - ProviderA
+  filter: '(?i)(?:🇨🇳|🇹🇼|台湾|(\b(TW|Tai|Taiwan)\b))'
+- name: '${args.airport_name_a}｜美国'
+  type: url-test
+  hidden: true
+  interval: 600
+  tolerance: 100
+  lazy: true
+  use:
+  - ProviderA
+  filter: '(?i)(?:🇺🇸|美国|洛杉矶|圣何塞|(\b(US|United States)\b))'
+
+# 先列自动和地区选项，再提供本订阅的全部节点供手选。
+- name: '${args.airport_name_b}'
+  type: select
+  proxies:
+  - '${args.airport_name_b}｜自动'
+  - '${args.airport_name_b}｜香港'
+  - '${args.airport_name_b}｜新加坡'
+  - '${args.airport_name_b}｜日本'
+  - '${args.airport_name_b}｜台湾'
+  - '${args.airport_name_b}｜美国'
+  use:
+  - ProviderB
+- name: '${args.airport_name_b}｜自动'
+  type: url-test
+  hidden: true
+  interval: 600
+  tolerance: 100
+  lazy: true
+  use:
+  - ProviderB
+- name: '${args.airport_name_b}｜香港'
+  type: url-test
+  hidden: true
+  interval: 600
+  tolerance: 100
+  lazy: true
+  use:
+  - ProviderB
+  filter: '(?i)(?:🇭🇰|香港|(\b(HK|Hong)\b))'
+- name: '${args.airport_name_b}｜新加坡'
+  type: url-test
+  hidden: true
+  interval: 600
+  tolerance: 100
+  lazy: true
+  use:
+  - ProviderB
+  filter: '(?i)(?:🇸🇬|新加坡|狮|(\b(SG|Singapore)\b))'
+- name: '${args.airport_name_b}｜日本'
+  type: url-test
+  hidden: true
+  interval: 600
+  tolerance: 100
+  lazy: true
+  use:
+  - ProviderB
+  filter: '(?i)(?:🇯🇵|日本|东京|(\b(JP|Japan)\b))'
+- name: '${args.airport_name_b}｜台湾'
+  type: url-test
+  hidden: true
+  interval: 600
+  tolerance: 100
+  lazy: true
+  use:
+  - ProviderB
+  filter: '(?i)(?:🇨🇳|🇹🇼|台湾|(\b(TW|Tai|Taiwan)\b))'
+- name: '${args.airport_name_b}｜美国'
+  type: url-test
+  hidden: true
+  interval: 600
+  tolerance: 100
+  lazy: true
+  use:
+  - ProviderB
+  filter: '(?i)(?:🇺🇸|美国|洛杉矶|圣何塞|(\b(US|United States)\b))'
+
+# 先列自动和地区选项，再提供本订阅的全部节点供手选。
+- name: '${args.airport_name_c}'
+  type: select
+  proxies:
+  - '${args.airport_name_c}｜自动'
+  - '${args.airport_name_c}｜香港'
+  - '${args.airport_name_c}｜新加坡'
+  - '${args.airport_name_c}｜日本'
+  - '${args.airport_name_c}｜台湾'
+  - '${args.airport_name_c}｜美国'
+  use:
+  - ProviderC
+- name: '${args.airport_name_c}｜自动'
+  type: url-test
+  hidden: true
+  interval: 600
+  tolerance: 100
+  lazy: true
+  use:
+  - ProviderC
+- name: '${args.airport_name_c}｜香港'
+  type: url-test
+  hidden: true
+  interval: 600
+  tolerance: 100
+  lazy: true
+  use:
+  - ProviderC
+  filter: '(?i)(?:🇭🇰|香港|(\b(HK|Hong)\b))'
+- name: '${args.airport_name_c}｜新加坡'
+  type: url-test
+  hidden: true
+  interval: 600
+  tolerance: 100
+  lazy: true
+  use:
+  - ProviderC
+  filter: '(?i)(?:🇸🇬|新加坡|狮|(\b(SG|Singapore)\b))'
+- name: '${args.airport_name_c}｜日本'
+  type: url-test
+  hidden: true
+  interval: 600
+  tolerance: 100
+  lazy: true
+  use:
+  - ProviderC
+  filter: '(?i)(?:🇯🇵|日本|东京|(\b(JP|Japan)\b))'
+- name: '${args.airport_name_c}｜台湾'
+  type: url-test
+  hidden: true
+  interval: 600
+  tolerance: 100
+  lazy: true
+  use:
+  - ProviderC
+  filter: '(?i)(?:🇨🇳|🇹🇼|台湾|(\b(TW|Tai|Taiwan)\b))'
+- name: '${args.airport_name_c}｜美国'
+  type: url-test
+  hidden: true
+  interval: 600
+  tolerance: 100
+  lazy: true
+  use:
+  - ProviderC
+  filter: '(?i)(?:🇺🇸|美国|洛杉矶|圣何塞|(\b(US|United States)\b))'

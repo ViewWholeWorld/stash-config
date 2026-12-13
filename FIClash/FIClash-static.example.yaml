@@ -1,0 +1,730 @@
+mode: rule
+log-level: info
+dns:
+  follow-rule: true
+  nameserver:
+  - https://1.1.1.1/dns-query
+  - https://8.8.8.8/dns-query
+  nameserver-policy:
+    geosite:cn: https://223.5.5.5/dns-query
+  fake-ip-filter:
+  - +.lan
+  - '*'
+  - +.local
+  - +.cmpassport.com
+  - id6.me
+  - open.e.189.cn
+  - mdn.open.wo.cn
+  - opencloud.wostore.cn
+  - auth.wosms.cn
+  - +.10099.com.cn
+  - +.msftconnecttest.com
+  - +.msftncsi.com
+  - lancache.steamcontent.com
+  default-nameserver:
+  - https://223.5.5.5/dns-query
+  proxy-server-nameserver:
+  - https://223.5.5.5/dns-query
+  proxy-server-nameserver-policy:
+    '+.acckio.com':
+    - REPLACE_WITH_NVENIX_DOH_DOMAIN
+    - REPLACE_WITH_NVENIX_DOH_IP
+    sb.nyyen.com:
+    - REPLACE_WITH_NVENIX_DOH_DOMAIN
+    - REPLACE_WITH_NVENIX_DOH_IP
+  fallback:
+  - https://1.1.1.1/dns-query
+  - https://8.8.8.8/dns-query
+  fallback-filter:
+    geoip: true
+    geoip-code: CN
+    ipcidr:
+    - 240.0.0.0/4
+    domain:
+    - +.google.com
+    - +.googleapis.com
+    - +.gstatic.com
+    - +.youtube.com
+proxy-providers:
+  吹雪云:
+    type: http
+    url: REPLACE_WITH_CHUIXUE_SUBSCRIPTION_URL
+    interval: 86400
+    health-check:
+      enable: true
+      url: https://www.gstatic.com/generate_204
+      interval: 120
+      timeout: 5000
+      lazy: false
+      expected-status: 204
+  西瓜:
+    type: http
+    url: REPLACE_WITH_XIGUA_SUBSCRIPTION_URL
+    interval: 86400
+    health-check:
+      enable: true
+      url: https://www.gstatic.com/generate_204
+      interval: 120
+      timeout: 5000
+      lazy: false
+      expected-status: 204
+  nvenix:
+    type: http
+    url: REPLACE_WITH_NVENIX_SUBSCRIPTION_URL
+    interval: 86400
+    health-check:
+      enable: true
+      url: https://www.gstatic.com/generate_204
+      interval: 120
+      timeout: 5000
+      lazy: false
+      expected-status: 204
+proxies:
+- name: beans
+  type: tailscale
+  dialer-proxy: Manual
+  auto-route-disabled: false
+  direct-peer-udp: true
+- name: 静态IP
+  type: socks5
+  server: REPLACE_WITH_SOCKS5_SERVER
+  # 修改为你的 SOCKS5 端口
+  port: 1080
+  username: REPLACE_WITH_SOCKS5_USERNAME
+  password: REPLACE_WITH_SOCKS5_PASSWORD
+  dialer-proxy: 静态中转
+proxy-groups:
+- name: 自动兜底
+  type: url-test
+  interval: 1800
+  tolerance: 100
+  lazy: true
+  proxies:
+  - HongKong
+  - Singapore
+  - Japan
+  - Taiwan
+  - United States
+- name: HongKong
+  type: url-test
+  interval: 600
+  tolerance: 100
+  lazy: true
+  include-all: true
+  filter: (?i)^(?!.*静态IP｜).*(?:🇭🇰|香港|(\b(HK|Hong)\b))
+- name: United States
+  type: url-test
+  interval: 600
+  tolerance: 100
+  lazy: true
+  include-all: true
+  filter: (?i)^(?!.*静态IP｜).*(?:🇺🇸|美国|洛杉矶|圣何塞|(\b(US|United States)\b))
+- name: Singapore
+  type: url-test
+  interval: 600
+  tolerance: 100
+  lazy: true
+  include-all: true
+  filter: (?i)^(?!.*静态IP｜).*(?:🇸🇬|新加坡|狮|(\b(SG|Singapore)\b))
+- name: Japan
+  type: url-test
+  interval: 600
+  tolerance: 100
+  lazy: true
+  include-all: true
+  filter: (?i)^(?!.*静态IP｜).*(?:🇯🇵|日本|东京|(\b(JP|Japan)\b))
+- name: Taiwan
+  type: url-test
+  interval: 600
+  tolerance: 100
+  lazy: true
+  include-all: true
+  filter: (?i)^(?!.*静态IP｜).*(?:🇨🇳|🇹🇼|台湾|(\b(TW|Tai|Taiwan)\b))
+- name: 其他地区
+  type: select
+  include-all: true
+  filter: (?i)^(?!.*静态IP｜).*(?:🇲🇴|澳门|澳門|Macau|🇰🇷|韩国|南韩|Korea|🇩🇪|德国|Germany|🇬🇧|英国|英國|UK|United
+    Kingdom|🇳🇱|荷兰|荷蘭|Netherlands|🇹🇷|土耳其|Turkey|🇧🇷|巴西|Brazil|🇦🇺|澳大利亚|澳洲|Australia)
+- name: Manual
+  icon: https://github.com/shindgewongxj/WHATSINStash/raw/main/icon/%24tash.png
+  type: select
+  proxies:
+  - 日常
+  - 大流量
+  - 高质量
+  - 静态IP
+  - 自动兜底
+  - DIRECT
+- name: 静态中转
+  type: select
+  proxies:
+  - 高质量
+  - 大流量
+  - 日常
+- name: YouTube
+  icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/YouTube.png
+  type: select
+  proxies:
+  - 大流量
+  - 高质量
+  - 日常
+  - 自动兜底
+  - HongKong
+  - United States
+  - Singapore
+  - Japan
+  - Taiwan
+  - 其他地区
+  - 静态IP
+  - Manual
+- name: Emby
+  icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Emby.png
+  type: select
+  proxies:
+  - 大流量
+  - 高质量
+  - 日常
+  - 静态IP
+  - Manual
+  - DIRECT
+- name: Streaming
+  type: select
+  proxies:
+  - 大流量
+  - 高质量
+  - 日常
+  - 静态IP
+  - Manual
+- name: Spotify
+  icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Spotify.png
+  type: select
+  proxies:
+  - 大流量
+  - 高质量
+  - 日常
+  - 静态IP
+  - Manual
+- name: Google
+  icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Google_Search.png
+  type: select
+  proxies:
+  - 高质量
+  - 大流量
+  - 日常
+  - 静态IP
+  - Manual
+- name: AI
+  icon: https://raw.githubusercontent.com/Orz-3/mini/master/Color/OpenAI.png
+  type: select
+  proxies:
+  - 高质量
+  - 大流量
+  - 日常
+  - 静态IP
+  - Manual
+- name: Social
+  icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Twitter.png
+  type: select
+  proxies:
+  - 高质量
+  - 大流量
+  - 日常
+  - 静态IP
+  - Manual
+- name: Telegram
+  icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Telegram.png
+  type: select
+  proxies:
+  - 日常
+  - 大流量
+  - 高质量
+  - 静态IP
+  - Manual
+- name: Game
+  icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Game.png
+  type: select
+  proxies:
+  - 高质量
+  - 大流量
+  - 日常
+  - 静态IP
+  - Manual
+  - DIRECT
+- name: Microsoft
+  icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Microsoft.png
+  type: select
+  proxies:
+  - 日常
+  - 大流量
+  - 高质量
+  - 静态IP
+  - Manual
+  - DIRECT
+- name: Global
+  icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Global.png
+  type: select
+  proxies:
+  - 日常
+  - 大流量
+  - 高质量
+  - 静态IP
+  - Manual
+- name: GFWList
+  icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Global.png
+  type: select
+  proxies:
+  - Global
+  - 日常
+  - 大流量
+  - 高质量
+  - 静态IP
+  - Manual
+  - DIRECT
+- name: Final
+  icon: https://github.com/shindgewongxj/WHATSINStash/raw/main/icon/friestash.png
+  type: select
+  proxies:
+  - Manual
+  - 大流量
+  - 高质量
+  - 日常
+  - 静态IP
+  - DIRECT
+- name: tailscale
+  type: select
+  proxies:
+  - beans
+- name: 大流量
+  type: select
+  proxies:
+  - 吹雪云
+  - 西瓜
+  - nvenix
+- name: 高质量
+  type: select
+  proxies:
+  - 西瓜
+  - 吹雪云
+  - nvenix
+- name: 日常
+  type: select
+  proxies:
+  - nvenix
+  - 吹雪云
+  - 西瓜
+- name: 吹雪云
+  type: select
+  proxies:
+  - 吹雪云｜自动
+  - 吹雪云｜香港
+  - 吹雪云｜新加坡
+  - 吹雪云｜日本
+  - 吹雪云｜台湾
+  - 吹雪云｜美国
+  use:
+  - 吹雪云
+- name: 吹雪云｜自动
+  type: url-test
+  hidden: true
+  interval: 600
+  tolerance: 100
+  lazy: true
+  use:
+  - 吹雪云
+  url: https://www.gstatic.com/generate_204
+  timeout: 5000
+  expected-status: 204
+- name: 吹雪云｜香港
+  type: url-test
+  hidden: true
+  interval: 600
+  tolerance: 100
+  lazy: true
+  use:
+  - 吹雪云
+  filter: (?i)(?:🇭🇰|香港|(\b(HK|Hong)\b))
+  url: https://www.gstatic.com/generate_204
+  timeout: 5000
+  expected-status: 204
+- name: 吹雪云｜新加坡
+  type: url-test
+  hidden: true
+  interval: 600
+  tolerance: 100
+  lazy: true
+  use:
+  - 吹雪云
+  filter: (?i)(?:🇸🇬|新加坡|狮|(\b(SG|Singapore)\b))
+  url: https://www.gstatic.com/generate_204
+  timeout: 5000
+  expected-status: 204
+- name: 吹雪云｜日本
+  type: url-test
+  hidden: true
+  interval: 600
+  tolerance: 100
+  lazy: true
+  use:
+  - 吹雪云
+  filter: (?i)(?:🇯🇵|日本|东京|(\b(JP|Japan)\b))
+  url: https://www.gstatic.com/generate_204
+  timeout: 5000
+  expected-status: 204
+- name: 吹雪云｜台湾
+  type: url-test
+  hidden: true
+  interval: 600
+  tolerance: 100
+  lazy: true
+  use:
+  - 吹雪云
+  filter: (?i)(?:🇨🇳|🇹🇼|台湾|(\b(TW|Tai|Taiwan)\b))
+  url: https://www.gstatic.com/generate_204
+  timeout: 5000
+  expected-status: 204
+- name: 吹雪云｜美国
+  type: url-test
+  hidden: true
+  interval: 600
+  tolerance: 100
+  lazy: true
+  use:
+  - 吹雪云
+  filter: (?i)(?:🇺🇸|美国|洛杉矶|圣何塞|(\b(US|United States)\b))
+  url: https://www.gstatic.com/generate_204
+  timeout: 5000
+  expected-status: 204
+- name: 西瓜
+  type: select
+  proxies:
+  - 西瓜｜自动
+  - 西瓜｜香港
+  - 西瓜｜新加坡
+  - 西瓜｜日本
+  - 西瓜｜台湾
+  - 西瓜｜美国
+  use:
+  - 西瓜
+- name: 西瓜｜自动
+  type: url-test
+  hidden: true
+  interval: 600
+  tolerance: 100
+  lazy: true
+  use:
+  - 西瓜
+  url: https://www.gstatic.com/generate_204
+  timeout: 5000
+  expected-status: 204
+- name: 西瓜｜香港
+  type: url-test
+  hidden: true
+  interval: 600
+  tolerance: 100
+  lazy: true
+  use:
+  - 西瓜
+  filter: (?i)(?:🇭🇰|香港|(\b(HK|Hong)\b))
+  url: https://www.gstatic.com/generate_204
+  timeout: 5000
+  expected-status: 204
+- name: 西瓜｜新加坡
+  type: url-test
+  hidden: true
+  interval: 600
+  tolerance: 100
+  lazy: true
+  use:
+  - 西瓜
+  filter: (?i)(?:🇸🇬|新加坡|狮|(\b(SG|Singapore)\b))
+  url: https://www.gstatic.com/generate_204
+  timeout: 5000
+  expected-status: 204
+- name: 西瓜｜日本
+  type: url-test
+  hidden: true
+  interval: 600
+  tolerance: 100
+  lazy: true
+  use:
+  - 西瓜
+  filter: (?i)(?:🇯🇵|日本|东京|(\b(JP|Japan)\b))
+  url: https://www.gstatic.com/generate_204
+  timeout: 5000
+  expected-status: 204
+- name: 西瓜｜台湾
+  type: url-test
+  hidden: true
+  interval: 600
+  tolerance: 100
+  lazy: true
+  use:
+  - 西瓜
+  filter: (?i)(?:🇨🇳|🇹🇼|台湾|(\b(TW|Tai|Taiwan)\b))
+  url: https://www.gstatic.com/generate_204
+  timeout: 5000
+  expected-status: 204
+- name: 西瓜｜美国
+  type: url-test
+  hidden: true
+  interval: 600
+  tolerance: 100
+  lazy: true
+  use:
+  - 西瓜
+  filter: (?i)(?:🇺🇸|美国|洛杉矶|圣何塞|(\b(US|United States)\b))
+  url: https://www.gstatic.com/generate_204
+  timeout: 5000
+  expected-status: 204
+- name: nvenix
+  type: select
+  proxies:
+  - nvenix｜自动
+  - nvenix｜香港
+  - nvenix｜新加坡
+  - nvenix｜日本
+  - nvenix｜台湾
+  - nvenix｜美国
+  use:
+  - nvenix
+- name: nvenix｜自动
+  type: url-test
+  hidden: true
+  interval: 600
+  tolerance: 100
+  lazy: true
+  use:
+  - nvenix
+  url: https://www.gstatic.com/generate_204
+  timeout: 5000
+  expected-status: 204
+- name: nvenix｜香港
+  type: url-test
+  hidden: true
+  interval: 600
+  tolerance: 100
+  lazy: true
+  use:
+  - nvenix
+  filter: (?i)(?:🇭🇰|香港|(\b(HK|Hong)\b))
+  url: https://www.gstatic.com/generate_204
+  timeout: 5000
+  expected-status: 204
+- name: nvenix｜新加坡
+  type: url-test
+  hidden: true
+  interval: 600
+  tolerance: 100
+  lazy: true
+  use:
+  - nvenix
+  filter: (?i)(?:🇸🇬|新加坡|狮|(\b(SG|Singapore)\b))
+  url: https://www.gstatic.com/generate_204
+  timeout: 5000
+  expected-status: 204
+- name: nvenix｜日本
+  type: url-test
+  hidden: true
+  interval: 600
+  tolerance: 100
+  lazy: true
+  use:
+  - nvenix
+  filter: (?i)(?:🇯🇵|日本|东京|(\b(JP|Japan)\b))
+  url: https://www.gstatic.com/generate_204
+  timeout: 5000
+  expected-status: 204
+- name: nvenix｜台湾
+  type: url-test
+  hidden: true
+  interval: 600
+  tolerance: 100
+  lazy: true
+  use:
+  - nvenix
+  filter: (?i)(?:🇨🇳|🇹🇼|台湾|(\b(TW|Tai|Taiwan)\b))
+  url: https://www.gstatic.com/generate_204
+  timeout: 5000
+  expected-status: 204
+- name: nvenix｜美国
+  type: url-test
+  hidden: true
+  interval: 600
+  tolerance: 100
+  lazy: true
+  use:
+  - nvenix
+  filter: (?i)(?:🇺🇸|美国|洛杉矶|圣何塞|(\b(US|United States)\b))
+  url: https://www.gstatic.com/generate_204
+  timeout: 5000
+  expected-status: 204
+rule-providers:
+  Direct:
+    behavior: classical
+    format: text
+    interval: 86400
+    url: https://github.com/Repcz/Tool/raw/X/Stash/Rules/Direct.list
+  Lan:
+    behavior: classical
+    format: text
+    interval: 86400
+    url: https://github.com/Repcz/Tool/raw/X/Stash/Rules/Lan.list
+  Reject:
+    behavior: classical
+    format: text
+    interval: 86400
+    url: https://github.com/Repcz/Tool/raw/X/Stash/Rules/Reject.list
+  AppleServers:
+    behavior: classical
+    format: text
+    interval: 86400
+    url: https://github.com/Repcz/Tool/raw/X/Stash/Rules/AppleServers.list
+  Microsoft:
+    behavior: classical
+    format: text
+    interval: 86400
+    url: https://github.com/Repcz/Tool/raw/X/Stash/Rules/Microsoft.list
+  Github:
+    behavior: classical
+    format: text
+    interval: 86400
+    url: https://github.com/Repcz/Tool/raw/X/Stash/Rules/Github.list
+  Google:
+    behavior: classical
+    format: text
+    interval: 86400
+    url: https://github.com/Repcz/Tool/raw/X/Stash/Rules/Google.list
+  Telegram:
+    behavior: classical
+    format: text
+    interval: 86400
+    url: https://github.com/Repcz/Tool/raw/X/Stash/Rules/Telegram.list
+  Twitter:
+    behavior: classical
+    format: text
+    interval: 86400
+    url: https://github.com/Repcz/Tool/raw/X/Stash/Rules/Twitter.list
+  Facebook:
+    behavior: classical
+    format: text
+    interval: 86400
+    url: https://github.com/Repcz/Tool/raw/X/Stash/Rules/Facebook.list
+  Steam:
+    behavior: classical
+    format: text
+    interval: 86400
+    url: https://github.com/Repcz/Tool/raw/X/Stash/Rules/Steam.list
+  Epic:
+    behavior: classical
+    format: text
+    interval: 86400
+    url: https://github.com/Repcz/Tool/raw/X/Stash/Rules/Epic.list
+  Anthropic:
+    behavior: classical
+    format: yaml
+    interval: 86400
+    url: https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/refs/heads/main/rules/clash/anthropic.yaml
+  AI:
+    behavior: classical
+    format: text
+    interval: 86400
+    url: https://github.com/Repcz/Tool/raw/X/Stash/Rules/AI.list
+  Emby:
+    behavior: classical
+    format: text
+    interval: 86400
+    url: https://github.com/Repcz/Tool/raw/X/Stash/Rules/Emby.list
+  Spotify:
+    behavior: classical
+    format: text
+    interval: 86400
+    url: https://github.com/Repcz/Tool/raw/X/Stash/Rules/Spotify.list
+  Bahamut:
+    behavior: classical
+    format: text
+    interval: 86400
+    url: https://github.com/Repcz/Tool/raw/X/Stash/Rules/Bahamut.list
+  Netflix:
+    behavior: classical
+    format: text
+    interval: 86400
+    url: https://github.com/Repcz/Tool/raw/X/Stash/Rules/Netflix.list
+  Disney:
+    behavior: classical
+    format: text
+    interval: 86400
+    url: https://github.com/Repcz/Tool/raw/X/Stash/Rules/Disney.list
+  PrimeVideo:
+    behavior: classical
+    format: text
+    interval: 86400
+    url: https://github.com/Repcz/Tool/raw/X/Stash/Rules/PrimeVideo.list
+  HBO:
+    behavior: classical
+    format: text
+    interval: 86400
+    url: https://github.com/Repcz/Tool/raw/X/Stash/Rules/HBO.list
+  TikTok:
+    behavior: classical
+    format: text
+    interval: 86400
+    url: https://github.com/Repcz/Tool/raw/X/Stash/Rules/TikTok.list
+  Proxy:
+    behavior: classical
+    format: text
+    interval: 86400
+    url: https://github.com/Repcz/Tool/raw/X/Stash/Rules/Proxy.list
+  GFWList:
+    behavior: domain
+    format: yaml
+    interval: 21600
+    url: https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/gfw.txt
+rules:
+- DOMAIN-SUFFIX,tailscale.com,Manual
+- DOMAIN-SUFFIX,tailscale.net,Manual
+- DOMAIN-SUFFIX,usemagpie.ai,Manual
+- DOMAIN,codex.zhuanyedaili.com,Manual
+- IP-CIDR,1.1.1.1/32,日常,no-resolve
+- IP-CIDR,8.8.8.8/32,日常,no-resolve
+- IP-CIDR,223.5.5.5/32,DIRECT,no-resolve
+- RULE-SET,AppleServers,Manual
+- RULE-SET,Direct,DIRECT
+- RULE-SET,Reject,REJECT
+- DOMAIN,github.com,Global
+- DOMAIN,api.github.com,Global
+- DOMAIN,raw.githubusercontent.com,Global
+- DOMAIN-SUFFIX,youtube.com,YouTube
+- DOMAIN-SUFFIX,youtube-nocookie.com,YouTube
+- DOMAIN-SUFFIX,youtu.be,YouTube
+- DOMAIN-SUFFIX,yt.be,YouTube
+- DOMAIN-SUFFIX,googlevideo.com,YouTube
+- DOMAIN-SUFFIX,ytimg.com,YouTube
+- DOMAIN-SUFFIX,youtube.googleapis.com,YouTube
+- DOMAIN-SUFFIX,youtubei.googleapis.com,YouTube
+- DOMAIN-SUFFIX,youtubeembeddedplayer.googleapis.com,YouTube
+- DOMAIN-SUFFIX,youtube-ui.l.google.com,YouTube
+- DOMAIN-SUFFIX,yt3.ggpht.com,YouTube
+- DOMAIN-SUFFIX,yt4.ggpht.com,YouTube
+- RULE-SET,Anthropic,AI
+- RULE-SET,AI,AI
+- RULE-SET,Telegram,Telegram
+- RULE-SET,Twitter,Social
+- RULE-SET,Facebook,Social
+- RULE-SET,TikTok,Social
+- RULE-SET,Steam,Game
+- RULE-SET,Epic,Game
+- RULE-SET,Google,Google
+- RULE-SET,Github,Global
+- RULE-SET,Microsoft,Microsoft
+- RULE-SET,Emby,Emby
+- RULE-SET,Spotify,Spotify
+- RULE-SET,Bahamut,Streaming
+- RULE-SET,Netflix,Streaming
+- RULE-SET,Disney,Streaming
+- RULE-SET,PrimeVideo,Streaming
+- RULE-SET,HBO,Streaming
+- RULE-SET,Proxy,Global
+- RULE-SET,Lan,DIRECT
+- RULE-SET,GFWList,GFWList
+- GEOIP,CN,DIRECT
+- MATCH,Final
