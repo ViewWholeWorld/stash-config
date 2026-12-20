@@ -372,11 +372,10 @@ rules:
 - DOMAIN-SUFFIX,tailscale.net,Manual
 - DOMAIN-SUFFIX,usemagpie.ai,Manual
 - DOMAIN,codex.zhuanyedaili.com,Manual
-- IP-CIDR,1.1.1.1/32,日常,no-resolve
-- IP-CIDR,8.8.8.8/32,日常,no-resolve
+- IP-CIDR,1.1.1.1/32,高质量,no-resolve
+- IP-CIDR,8.8.8.8/32,高质量,no-resolve
 - IP-CIDR,223.5.5.5/32,DIRECT,no-resolve
 - RULE-SET,AppleServers,Manual
-- RULE-SET,Direct,DIRECT
 - RULE-SET,Reject,REJECT
 - DOMAIN,github.com,Global
 - DOMAIN,api.github.com,Global
@@ -412,7 +411,8 @@ rules:
 - RULE-SET,PrimeVideo,Streaming
 - RULE-SET,HBO,Streaming
 - RULE-SET,Proxy,Global
-- RULE-SET,Lan,DIRECT
 - RULE-SET,GFWList,GFWList
+- RULE-SET,Lan,DIRECT
+- RULE-SET,Direct,DIRECT
 - GEOIP,CN,DIRECT
 - MATCH,Final
