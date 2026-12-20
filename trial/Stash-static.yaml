@@ -1,6 +1,9 @@
 mode: rule
 log-level: info
+ipv6: false
 dns:
+  ipv6: false
+  enhanced-mode: fake-ip
   follow-rule: true
   nameserver:
   - https://1.1.1.1/dns-query
@@ -9,7 +12,6 @@ dns:
     geosite:cn: https://223.5.5.5/dns-query
   fake-ip-filter:
   - +.lan
-  - '*'
   - +.local
   - +.cmpassport.com
   - id6.me
@@ -47,7 +49,7 @@ proxies:
   direct-peer-udp: true
 proxy-groups:
 - name: 自动兜底
-  type: url-test
+  type: smart
   interval: 1800
   tolerance: 100
   lazy: true
@@ -58,44 +60,44 @@ proxy-groups:
   - Taiwan
   - United States
 - name: HongKong
-  type: url-test
+  type: smart
   interval: 600
   tolerance: 100
   lazy: true
   include-all: true
-  filter: (?i)^(?!.*静态IP｜).*(?:🇭🇰|香港|(\b(HK|Hong)\b))
+  filter: (?i)^(?!.*静态IP(?:｜|$)).*(?:🇭🇰|香港|(\b(HK|Hong)\b))
 - name: United States
-  type: url-test
+  type: smart
   interval: 600
   tolerance: 100
   lazy: true
   include-all: true
-  filter: (?i)^(?!.*静态IP｜).*(?:🇺🇸|美国|洛杉矶|圣何塞|(\b(US|United States)\b))
+  filter: (?i)^(?!.*静态IP(?:｜|$)).*(?:🇺🇸|美国|洛杉矶|圣何塞|(\b(US|United States)\b))
 - name: Singapore
-  type: url-test
+  type: smart
   interval: 600
   tolerance: 100
   lazy: true
   include-all: true
-  filter: (?i)^(?!.*静态IP｜).*(?:🇸🇬|新加坡|狮|(\b(SG|Singapore)\b))
+  filter: (?i)^(?!.*静态IP(?:｜|$)).*(?:🇸🇬|新加坡|狮|(\b(SG|Singapore)\b))
 - name: Japan
-  type: url-test
+  type: smart
   interval: 600
   tolerance: 100
   lazy: true
   include-all: true
-  filter: (?i)^(?!.*静态IP｜).*(?:🇯🇵|日本|东京|(\b(JP|Japan)\b))
+  filter: (?i)^(?!.*静态IP(?:｜|$)).*(?:🇯🇵|日本|东京|(\b(JP|Japan)\b))
 - name: Taiwan
-  type: url-test
+  type: smart
   interval: 600
   tolerance: 100
   lazy: true
   include-all: true
-  filter: (?i)^(?!.*静态IP｜).*(?:🇨🇳|🇹🇼|台湾|(\b(TW|Tai|Taiwan)\b))
+  filter: (?i)^(?!.*静态IP(?:｜|$)).*(?:🇨🇳|🇹🇼|台湾|(\b(TW|Tai|Taiwan)\b))
 - name: 其他地区
   type: select
   include-all: true
-  filter: (?i)^(?!.*静态IP｜).*(?:🇲🇴|澳门|澳門|Macau|🇰🇷|韩国|南韩|Korea|🇩🇪|德国|Germany|🇬🇧|英国|英國|UK|United
+  filter: (?i)^(?!.*静态IP(?:｜|$)).*(?:🇲🇴|澳门|澳門|Macau|🇰🇷|韩国|南韩|Korea|🇩🇪|德国|Germany|🇬🇧|英国|英國|UK|United
     Kingdom|🇳🇱|荷兰|荷蘭|Netherlands|🇹🇷|土耳其|Turkey|🇧🇷|巴西|Brazil|🇦🇺|澳大利亚|澳洲|Australia)
 - name: Manual
   icon: https://github.com/shindgewongxj/WHATSINStash/raw/main/icon/%24tash.png
@@ -372,15 +374,11 @@ rules:
 - DOMAIN-SUFFIX,tailscale.net,Manual
 - DOMAIN-SUFFIX,usemagpie.ai,Manual
 - DOMAIN,codex.zhuanyedaili.com,Manual
-- IP-CIDR,1.1.1.1/32,日常,no-resolve
-- IP-CIDR,8.8.8.8/32,日常,no-resolve
+- IP-CIDR,1.1.1.1/32,高质量,no-resolve
+- IP-CIDR,8.8.8.8/32,高质量,no-resolve
 - IP-CIDR,223.5.5.5/32,DIRECT,no-resolve
 - RULE-SET,AppleServers,Manual
-- RULE-SET,Direct,DIRECT
-- RULE-SET,Reject,REJECT
-- DOMAIN,github.com,Global
-- DOMAIN,api.github.com,Global
-- DOMAIN,raw.githubusercontent.com,Global
+- RULE-SET,Reject,REJECT-TINYGIF
 - DOMAIN-SUFFIX,youtube.com,YouTube
 - DOMAIN-SUFFIX,youtube-nocookie.com,YouTube
 - DOMAIN-SUFFIX,youtu.be,YouTube
@@ -412,7 +410,8 @@ rules:
 - RULE-SET,PrimeVideo,Streaming
 - RULE-SET,HBO,Streaming
 - RULE-SET,Proxy,Global
-- RULE-SET,Lan,DIRECT
 - RULE-SET,GFWList,GFWList
+- RULE-SET,Lan,DIRECT
+- RULE-SET,Direct,DIRECT
 - GEOIP,CN,DIRECT
 - MATCH,Final
