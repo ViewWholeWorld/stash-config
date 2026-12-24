@@ -1,5 +1,9 @@
 # 变更记录
 
+## 2026-12-24
+
+- 为 `Stash-static.yaml` 与 `Stash-multi.yaml`（含 `stash/` 与 `trial/` 同步副本）的全部 13 个业务/手动策略组（`Manual`、`Emby`、`Streaming`、`Spotify`、`Google`、`AI`、`Social`、`Telegram`、`Game`、`Microsoft`、`Global`、`GFWList`、`Final`）统一补齐 `自动兜底`、`HongKong`、`United States`、`Singapore`、`Japan`、`Taiwan`、`其他地区` 选项，保留原有默认首项及 `静态中转` 不变。
+
 ## 2026-12-20
 
 - 静态 IP 主配置和 raw 兼容副本显式关闭 IPv6，并固定 DNS 为 Fake-IP 模式；移除会绕过 Fake-IP 的全量通配过滤项。
