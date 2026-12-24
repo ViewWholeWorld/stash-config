@@ -54,41 +54,76 @@ proxy-groups:
   tolerance: 100
   lazy: true
   proxies:
-  - HongKong
-  - Singapore
-  - Japan
-  - Taiwan
-  - United States
+  - HongKong｜自动
+  - Singapore｜自动
+  - Japan｜自动
+  - Taiwan｜自动
+  - United States｜自动
 - name: HongKong
+  type: select
+  proxies:
+  - HongKong｜自动
+  include-all: true
+  filter: (?i)^(?!.*静态IP(?:｜|$)).*(?:🇭🇰|香港|(\b(HK|Hong)\b))
+- name: HongKong｜自动
   type: smart
+  hidden: true
   interval: 600
   tolerance: 100
   lazy: true
   include-all: true
   filter: (?i)^(?!.*静态IP(?:｜|$)).*(?:🇭🇰|香港|(\b(HK|Hong)\b))
 - name: United States
+  type: select
+  proxies:
+  - United States｜自动
+  include-all: true
+  filter: (?i)^(?!.*静态IP(?:｜|$)).*(?:🇺🇸|美国|洛杉矶|圣何塞|(\b(US|United States)\b))
+- name: United States｜自动
   type: smart
+  hidden: true
   interval: 600
   tolerance: 100
   lazy: true
   include-all: true
   filter: (?i)^(?!.*静态IP(?:｜|$)).*(?:🇺🇸|美国|洛杉矶|圣何塞|(\b(US|United States)\b))
 - name: Singapore
+  type: select
+  proxies:
+  - Singapore｜自动
+  include-all: true
+  filter: (?i)^(?!.*静态IP(?:｜|$)).*(?:🇸🇬|新加坡|狮|(\b(SG|Singapore)\b))
+- name: Singapore｜自动
   type: smart
+  hidden: true
   interval: 600
   tolerance: 100
   lazy: true
   include-all: true
   filter: (?i)^(?!.*静态IP(?:｜|$)).*(?:🇸🇬|新加坡|狮|(\b(SG|Singapore)\b))
 - name: Japan
+  type: select
+  proxies:
+  - Japan｜自动
+  include-all: true
+  filter: (?i)^(?!.*静态IP(?:｜|$)).*(?:🇯🇵|日本|东京|(\b(JP|Japan)\b))
+- name: Japan｜自动
   type: smart
+  hidden: true
   interval: 600
   tolerance: 100
   lazy: true
   include-all: true
   filter: (?i)^(?!.*静态IP(?:｜|$)).*(?:🇯🇵|日本|东京|(\b(JP|Japan)\b))
 - name: Taiwan
+  type: select
+  proxies:
+  - Taiwan｜自动
+  include-all: true
+  filter: (?i)^(?!.*静态IP(?:｜|$)).*(?:🇨🇳|🇹🇼|台湾|(\b(TW|Tai|Taiwan)\b))
+- name: Taiwan｜自动
   type: smart
+  hidden: true
   interval: 600
   tolerance: 100
   lazy: true
