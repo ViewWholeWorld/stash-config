@@ -2,6 +2,7 @@
 
 ## 2026-12-24
 
+- 新增共享底层组 `AI专用`（`fallback`：`非港家宽` → `Taiwan｜自动` → `United States｜自动` → `Singapore｜自动` → `Japan｜自动`）与隐藏 `非港家宽` 组（仅匹配台/日/美/新家宽关键词且排除香港与静态 IP），将 `AI` 与 `Google` 的默认首项改为 `AI专用`（外层仍保持独立 `select`）；`自动兜底` 移除 `HongKong｜自动`；新增规则 `DOMAIN-SUFFIX,opencode.ai,United States` 绕开部分 HiNet 线路对 `opencode.ai` 的 TLS 断连。
 - 将 5 个地区分组（`HongKong`、`United States`、`Singapore`、`Japan`、`Taiwan`）改为 `select` 组，新增对应的隐藏自动子组（`<地区>｜自动`，`hidden: true`，`Stash-static` 保留 `smart`、`Stash-multi` 保留 `url-test`）放在首项，既保留默认自动选路又支持随时手选具体线路；`自动兜底` 改为引用这 5 个 `｜自动` 子组。
 - 为 `Stash-static.yaml` 与 `Stash-multi.yaml`（含 `stash/` 与 `trial/` 同步副本）的全部 13 个业务/手动策略组（`Manual`、`Emby`、`Streaming`、`Spotify`、`Google`、`AI`、`Social`、`Telegram`、`Game`、`Microsoft`、`Global`、`GFWList`、`Final`）统一补齐 `自动兜底`、`HongKong`、`United States`、`Singapore`、`Japan`、`Taiwan`、`其他地区` 选项，保留原有默认首项及 `静态中转` 不变。
 

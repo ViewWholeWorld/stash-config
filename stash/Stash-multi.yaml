@@ -52,7 +52,6 @@ proxy-groups:
   tolerance: 100
   lazy: true
   proxies:
-  - HongKong｜自动
   - Singapore｜自动
   - Japan｜自动
   - Taiwan｜自动
@@ -127,6 +126,24 @@ proxy-groups:
   lazy: true
   include-all: true
   filter: (?i)^(?!.*静态IP｜).*(?:🇨🇳|🇹🇼|台湾|(\b(TW|Tai|Taiwan)\b))
+- name: AI专用
+  type: fallback
+  interval: 600
+  lazy: true
+  proxies:
+  - 非港家宽
+  - Taiwan｜自动
+  - United States｜自动
+  - Singapore｜自动
+  - Japan｜自动
+- name: 非港家宽
+  type: url-test
+  hidden: true
+  interval: 600
+  tolerance: 100
+  lazy: true
+  include-all: true
+  filter: '(?i)^(?!.*静态IP(?:｜|$))(?=.*(?:家宽|hinet|kddi|residential)).*(?:台湾|🇹🇼|\bTW\b|hinet|日本|东京|🇯🇵|\bJP\b|kddi|美国|🇺🇸|\bUS\b|新加坡|🇸🇬|\bSG\b)'
 - name: 其他地区
   type: select
   include-all: true
@@ -211,6 +228,7 @@ proxy-groups:
   icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Google_Search.png
   type: select
   proxies:
+  - AI专用
   - 高质量
   - 大流量
   - 日常
@@ -226,6 +244,7 @@ proxy-groups:
   icon: https://raw.githubusercontent.com/Orz-3/mini/master/Color/OpenAI.png
   type: select
   proxies:
+  - AI专用
   - 高质量
   - 大流量
   - 日常
@@ -477,6 +496,7 @@ rules:
 - DOMAIN-SUFFIX,tailscale.net,Manual
 - DOMAIN-SUFFIX,usemagpie.ai,Manual
 - DOMAIN,codex.zhuanyedaili.com,Manual
+- DOMAIN-SUFFIX,opencode.ai,United States
 - IP-CIDR,1.1.1.1/32,日常,no-resolve
 - IP-CIDR,8.8.8.8/32,日常,no-resolve
 - IP-CIDR,223.5.5.5/32,DIRECT,no-resolve
