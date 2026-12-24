@@ -1,0 +1,103 @@
+name: 分流试用｜单机场
+desc: 两份试用主配置通用。只启用一份机场覆写。大流量、高质量、日常均指向同一家机场。
+arguments-version: 1
+arguments:
+  airport_name_a:
+    type: input
+    title: 机场显示名称
+    description: 用于机场和地区策略组。请填唯一简称，避免与大流量、高质量、日常等策略重名。
+    default: 机场A
+    required: true
+  subscription_a:
+    type: input
+    title: 机场订阅 URL
+    required: true
+
+proxy-providers:
+  ProviderA:
+    type: http
+    url: '${args.subscription_a}'
+    benchmark-url: http://www.gstatic.com/generate_204
+    benchmark-timeout: 5
+    interval: 86400
+
+# 单机场模式下三个角色均指向同一家机场。
+proxy-groups: #!append
+- name: 大流量
+  type: select
+  proxies:
+  - '${args.airport_name_a}'
+- name: 高质量
+  type: select
+  proxies:
+  - '${args.airport_name_a}'
+- name: 日常
+  type: select
+  proxies:
+  - '${args.airport_name_a}'
+
+# 先列自动和地区选项，再提供本订阅的全部节点供手选。
+- name: '${args.airport_name_a}'
+  type: select
+  proxies:
+  - '${args.airport_name_a}｜自动'
+  - '${args.airport_name_a}｜香港'
+  - '${args.airport_name_a}｜新加坡'
+  - '${args.airport_name_a}｜日本'
+  - '${args.airport_name_a}｜台湾'
+  - '${args.airport_name_a}｜美国'
+  use:
+  - ProviderA
+- name: '${args.airport_name_a}｜自动'
+  type: url-test
+  hidden: true
+  interval: 600
+  tolerance: 100
+  lazy: true
+  use:
+  - ProviderA
+- name: '${args.airport_name_a}｜香港'
+  type: url-test
+  hidden: true
+  interval: 600
+  tolerance: 100
+  lazy: true
+  use:
+  - ProviderA
+  filter: '(?i)(?:🇭🇰|香港|(\b(HK|Hong)\b))'
+- name: '${args.airport_name_a}｜新加坡'
+  type: url-test
+  hidden: true
+  interval: 600
+  tolerance: 100
+  lazy: true
+  use:
+  - ProviderA
+  filter: '(?i)(?:🇸🇬|新加坡|狮|(\b(SG|Singapore)\b))'
+- name: '${args.airport_name_a}｜日本'
+  type: url-test
+  hidden: true
+  interval: 600
+  tolerance: 100
+  lazy: true
+  use:
+  - ProviderA
+  filter: '(?i)(?:🇯🇵|日本|东京|(\b(JP|Japan)\b))'
+- name: '${args.airport_name_a}｜台湾'
+  type: url-test
+  hidden: true
+  interval: 600
+  tolerance: 100
+  lazy: true
+  use:
+  - ProviderA
+  filter: '(?i)(?:🇨🇳|🇹🇼|台湾|(\b(TW|Tai|Taiwan)\b))'
+- name: '${args.airport_name_a}｜美国'
+  type: url-test
+  hidden: true
+  interval: 600
+  tolerance: 100
+  lazy: true
+  use:
+  - ProviderA
+  filter: '(?i)(?:🇺🇸|美国|洛杉矶|圣何塞|(\b(US|United States)\b))'
