@@ -2,6 +2,9 @@
 
 ## 2026-12-25
 
+- `Stash-static.yaml`（`stash/` 与 `trial/` 同步）将 `静态IP` 设为 `AI专用` 首项（顺序：`静态IP` → `台湾家宽` → `日本家宽` → `Taiwan` → `Japan` → `United States` → `Singapore`），`AI` 与 `Google` 首项仍为 `AI专用`，切一次全部联动；不改动无静态 IP 版 `Stash-multi.yaml`。
+- 为 `Stash-static.yaml` 的 `台湾家宽` 与 `日本家宽` 两个 `fallback` 子组补齐 `url: http://www.gstatic.com/generate_204`（与 `airports-{1,2,3}.stoverride` 的 `benchmark-url` 一致）；经核对 Stash 官方文档 `proxy-groups` 未支持/列出 `timeout` 字段（超时由代理或 `proxy-providers` 级的 `benchmark-timeout` 秒级控制），故未添加 `timeout: 8000` 以避免导入报错。
+- `静态中转` 保留 `['高质量', '大流量', '日常']`，避免引用 `HongKong`/`Taiwan` 等带 `include-all: true` 的组而触发 Stash 5.1.0 的 `dialer-proxy` 循环依赖 bug；建议在客户端将 `静态中转` 选定机场的香港/台湾线路作为静态 IP 上游（例如 `高质量 -> 西瓜机场 -> 西瓜机场｜香港`），最稳且延迟低。
 - 将 `AI专用` 改为 `select` 组（顺序：`台湾家宽` → `日本家宽` → `Taiwan` → `Japan` → `United States` → `Singapore`），移除跨国 `非港家宽` 组，拆分为 `台湾家宽` 与 `日本家宽` 两个隐藏单国 `fallback` 子组（`interval: 600`, `lazy: true`），避免按域名拆出口；`AI` 与 `Google` 首项仍为 `AI专用`。
 - 在 4 份主配置 `RULE-SET,Anthropic,AI` 之前补齐 `oaiusercontent.com`、`usercontent.goog`、`googleusercontent.com`、`usercontent.google.com`、`clients6.google.com`、`content-push.googleapis.com`、`challenges.cloudflare.com`、`cdn.auth0.com` 分流至 `AI`（保持 `codex.zhuanyedaili.com,Manual`、`Reject` 与 `YouTube` 规则不变）。
 - 清理 4 份主配置及 `airports-{1,2,3}.stoverride`（含 `stash/` 与 `trial/`）台湾正则中的 `🇨🇳|`，避免带国旗 emoji 的机场将内地或香港节点误收进台湾组。
