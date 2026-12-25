@@ -129,7 +129,7 @@ proxy-groups: #!append
   lazy: true
   use:
   - ProviderA
-  filter: '(?i)(?:🇨🇳|🇹🇼|台湾|(\b(TW|Tai|Taiwan)\b))'
+  filter: '(?i)(?:🇹🇼|台湾|(\b(TW|Tai|Taiwan)\b))'
 - name: '${args.airport_name_a}｜美国'
   type: smart
   hidden: true
@@ -195,7 +195,7 @@ proxy-groups: #!append
   lazy: true
   use:
   - ProviderB
-  filter: '(?i)(?:🇨🇳|🇹🇼|台湾|(\b(TW|Tai|Taiwan)\b))'
+  filter: '(?i)(?:🇹🇼|台湾|(\b(TW|Tai|Taiwan)\b))'
 - name: '${args.airport_name_b}｜美国'
   type: smart
   hidden: true
@@ -261,7 +261,7 @@ proxy-groups: #!append
   lazy: true
   use:
   - ProviderC
-  filter: '(?i)(?:🇨🇳|🇹🇼|台湾|(\b(TW|Tai|Taiwan)\b))'
+  filter: '(?i)(?:🇹🇼|台湾|(\b(TW|Tai|Taiwan)\b))'
 - name: '${args.airport_name_c}｜美国'
   type: smart
   hidden: true

@@ -91,7 +91,7 @@ proxy-groups: #!append
   lazy: true
   use:
   - ProviderA
-  filter: '(?i)(?:🇨🇳|🇹🇼|台湾|(\b(TW|Tai|Taiwan)\b))'
+  filter: '(?i)(?:🇹🇼|台湾|(\b(TW|Tai|Taiwan)\b))'
 - name: '${args.airport_name_a}｜美国'
   type: url-test
   hidden: true

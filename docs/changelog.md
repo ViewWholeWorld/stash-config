@@ -1,5 +1,11 @@
 # 变更记录
 
+## 2026-12-25
+
+- 将 `AI专用` 改为 `select` 组（顺序：`台湾家宽` → `日本家宽` → `Taiwan` → `Japan` → `United States` → `Singapore`），移除跨国 `非港家宽` 组，拆分为 `台湾家宽` 与 `日本家宽` 两个隐藏单国 `fallback` 子组（`interval: 600`, `lazy: true`），避免按域名拆出口；`AI` 与 `Google` 首项仍为 `AI专用`。
+- 在 4 份主配置 `RULE-SET,Anthropic,AI` 之前补齐 `oaiusercontent.com`、`usercontent.goog`、`googleusercontent.com`、`usercontent.google.com`、`clients6.google.com`、`content-push.googleapis.com`、`challenges.cloudflare.com`、`cdn.auth0.com` 分流至 `AI`（保持 `codex.zhuanyedaili.com,Manual`、`Reject` 与 `YouTube` 规则不变）。
+- 清理 4 份主配置及 `airports-{1,2,3}.stoverride`（含 `stash/` 与 `trial/`）台湾正则中的 `🇨🇳|`，避免带国旗 emoji 的机场将内地或香港节点误收进台湾组。
+
 ## 2026-12-24
 
 - 新增单机场参数化覆写 `trial/airports-1.stoverride` 与 `stash/airports-1.stoverride`，供仅剩 1 个订阅时替换 `airports-2/3.stoverride`（`大流量`、`高质量`、`日常` 均指向同一家机场，避免假订阅报错与空组）。

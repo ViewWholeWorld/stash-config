@@ -119,7 +119,7 @@ proxy-groups:
   proxies:
   - Taiwan｜自动
   include-all: true
-  filter: (?i)^(?!.*静态IP(?:｜|$)).*(?:🇨🇳|🇹🇼|台湾|(\b(TW|Tai|Taiwan)\b))
+  filter: (?i)^(?!.*静态IP(?:｜|$)).*(?:🇹🇼|台湾|(\b(TW|Tai|Taiwan)\b))
 - name: Taiwan｜自动
   type: smart
   hidden: true
@@ -127,25 +127,30 @@ proxy-groups:
   tolerance: 100
   lazy: true
   include-all: true
-  filter: (?i)^(?!.*静态IP(?:｜|$)).*(?:🇨🇳|🇹🇼|台湾|(\b(TW|Tai|Taiwan)\b))
+  filter: (?i)^(?!.*静态IP(?:｜|$)).*(?:🇹🇼|台湾|(\b(TW|Tai|Taiwan)\b))
 - name: AI专用
-  type: fallback
-  interval: 600
-  lazy: true
+  type: select
   proxies:
-  - 非港家宽
-  - Taiwan｜自动
-  - United States｜自动
-  - Singapore｜自动
-  - Japan｜自动
-- name: 非港家宽
-  type: smart
+  - 台湾家宽
+  - 日本家宽
+  - Taiwan
+  - Japan
+  - United States
+  - Singapore
+- name: 台湾家宽
+  type: fallback
   hidden: true
   interval: 600
-  tolerance: 100
   lazy: true
   include-all: true
-  filter: '(?i)^(?!.*静态IP(?:｜|$))(?=.*(?:家宽|hinet|kddi|residential)).*(?:台湾|🇹🇼|\bTW\b|hinet|日本|东京|🇯🇵|\bJP\b|kddi|美国|🇺🇸|\bUS\b|新加坡|🇸🇬|\bSG\b)'
+  filter: '(?i)^(?!.*静态IP(?:｜|$))(?=.*(?:家宽|hinet|residential)).*(?:台湾|🇹🇼|\bTW\b|hinet)'
+- name: 日本家宽
+  type: fallback
+  hidden: true
+  interval: 600
+  lazy: true
+  include-all: true
+  filter: '(?i)^(?!.*静态IP(?:｜|$))(?=.*(?:家宽|kddi|residential)).*(?:日本|东京|🇯🇵|\bJP\b|kddi)'
 - name: 其他地区
   type: select
   include-all: true
@@ -536,6 +541,14 @@ rules:
 - DOMAIN-SUFFIX,youtube-ui.l.google.com,YouTube
 - DOMAIN-SUFFIX,yt3.ggpht.com,YouTube
 - DOMAIN-SUFFIX,yt4.ggpht.com,YouTube
+- DOMAIN-SUFFIX,oaiusercontent.com,AI
+- DOMAIN-SUFFIX,usercontent.goog,AI
+- DOMAIN-SUFFIX,googleusercontent.com,AI
+- DOMAIN-SUFFIX,usercontent.google.com,AI
+- DOMAIN-SUFFIX,clients6.google.com,AI
+- DOMAIN,content-push.googleapis.com,AI
+- DOMAIN,challenges.cloudflare.com,AI
+- DOMAIN,cdn.auth0.com,AI
 - RULE-SET,Anthropic,AI
 - RULE-SET,AI,AI
 - RULE-SET,Telegram,Telegram
