@@ -1,5 +1,9 @@
 # 变更记录
 
+## 2026-12-27
+
+- 为 4 份主配置（`Stash-static.yaml`、`Stash-multi.yaml` 的 `stash/` 与 `trial/` 同步副本）的 `dns.nameserver` 补充 `https://223.5.5.5/dns-query`，避免新设备/Apple TV 冷启动空订阅时海外 DoH 死锁；保留原有 `1.1.1.1`/`8.8.8.8`、`nameserver-policy`、`default-nameserver`、`proxy-server-nameserver`、`fallback` 及 `fallback-filter` 不变，并核对 `IP-CIDR,223.5.5.5/32,DIRECT,no-resolve` 规则位于 `1.1.1.1/32`、`8.8.8.8/32` 旁可直连解析。
+
 ## 2026-12-25
 
 - `Stash-static.yaml`（`stash/` 与 `trial/` 同步）将 `静态IP` 设为 `AI专用` 首项（顺序：`静态IP` → `台湾家宽` → `日本家宽` → `Taiwan` → `Japan` → `United States` → `Singapore`），`AI` 与 `Google` 首项仍为 `AI专用`，切一次全部联动；不改动无静态 IP 版 `Stash-multi.yaml`。
