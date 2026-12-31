@@ -1,5 +1,10 @@
 # 变更记录
 
+## 2026-12-31
+
+- 移除 4 份主配置（`Stash-static.yaml`、`Stash-multi.yaml` 的 `stash/` 与 `trial/` 同步副本）的 `dns.fallback` 与 `dns.fallback-filter`，彻底修复冷启动空订阅时的 DNS 死锁（此前非 CN 订阅/规则域名命中 `fallback-filter` 后会丢弃 `https://223.5.5.5/dns-query` 结果，转而死等经由空策略组超时的 `1.1.1.1`/`8.8.8.8` DoH）；保留 `dns.nameserver`（`1.1.1.1`、`8.8.8.8`、`223.5.5.5` DoH）、`nameserver-policy`、`default-nameserver`、`proxy-server-nameserver` 及 `IP-CIDR,223.5.5.5/32,DIRECT,no-resolve` 规则不变，无需硬编码私人订阅域名即可让 iOS 与 Apple TV 共用同一份配置。
+- 权衡说明：`Stash-static.yaml` 启用 `fake-ip` 且无全局 `'*'` 过滤，代理域名由远端节点解析，几乎无副作用；`Stash-multi.yaml` 含 `fake-ip-filter: ['*']`（等效 real-IP 模式），`223.5.5.5` 在 `nameserver` 竞速中通常最快返回且结果不再被丢弃，若遇到依赖 `GEOIP,CN` 或无法按域名/SNI 嗅探的非 CN 流量，可能受到解析污染或选到次优 CDN IP。
+
 ## 2026-12-27
 
 - 为 4 份主配置（`Stash-static.yaml`、`Stash-multi.yaml` 的 `stash/` 与 `trial/` 同步副本）的 `dns.nameserver` 补充 `https://223.5.5.5/dns-query`，避免新设备/Apple TV 冷启动空订阅时海外 DoH 死锁；保留原有 `1.1.1.1`/`8.8.8.8`、`nameserver-policy`、`default-nameserver`、`proxy-server-nameserver`、`fallback` 及 `fallback-filter` 不变，并核对 `IP-CIDR,223.5.5.5/32,DIRECT,no-resolve` 规则位于 `1.1.1.1/32`、`8.8.8.8/32` 旁可直连解析。
